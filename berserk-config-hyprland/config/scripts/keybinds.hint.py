@@ -7,7 +7,7 @@ from collections import defaultdict
 import time
 
 
-# filepath: /home/khing/.local/lib/hyde/keybinds.hint.py
+# Based on HyDE's keybinds.hint.py, adapted for Hyprland >= 0.57 (Lua config).
 
 
 def get_hyprctl_binds():
@@ -52,11 +52,22 @@ def parse_description(description):
 
 
 def map_dispatcher(dispatcher):
+    # Hyprland >= 0.57 (Lua config) reports dispatchers as "HL.Dispatcher(name)"
+    # or "function: 0x..." for Lua functions.
+    if dispatcher.startswith("HL.Dispatcher(") and dispatcher.endswith(")"):
+        dispatcher = dispatcher[len("HL.Dispatcher("):-1]
+    elif dispatcher.startswith("function:"):
+        return "custom action"
     dispatcher_map = {
         "exec": "execute",
-        # Add more mappings as needed
+        "exec_cmd": "execute",
     }
     return dispatcher_map.get(dispatcher, dispatcher)
+
+
+def bind_action_id(bind):
+    """Key into the BerserkBinds table defined in hyprland.lua."""
+    return f"{bind['modmask']}:{bind['key']}"
 
 
 def map_codeDisplay(keycode, key):
@@ -244,8 +255,8 @@ def generate_rofi(binds):
 
         displayed_keys = bind["displayed_keys"]
         description = bind["description"]
-        dispatcher = bind["dispatcher"]
-        arg = bind["arg"]
+        dispatcher = bind["action_id"]  # run via BerserkBinds, see keybinds_hint.sh
+        arg = ""
         header1 = bind.get("header1", "")
         header2 = bind.get("header2", "")
         header3 = bind.get("header3", "")
@@ -311,10 +322,13 @@ def expand_meta_data(binds_data):
             parsed_description = parse_description(bind["description"])
             bind.update(parsed_description)
         else:
-            bind["description"] = f"{map_dispatcher(bind['dispatcher'])} {bind['arg']}"
+            # With Lua binds "arg" is an internal id, not a readable argument.
+            arg = "" if str(bind["arg"]).isdigit() else f" {bind['arg']}"
+            bind["description"] = f"{map_dispatcher(bind['dispatcher'])}{arg}"
             bind.update(
                 {"header1": "Misc", "header2": "", "header3": "", "header4": ""}
             )
+        bind["action_id"] = bind_action_id(bind)
         bind["key"] = map_codeDisplay(bind["keycode"], bind["key"])
         bind["key_display"] = map_keyDisplay(bind["key"])
         bind["mod_display"] = map_modDisplay(bind["modmask"])

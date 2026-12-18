@@ -1,30 +1,18 @@
 #!/usr/bin/env bash
+# Keybind cheat sheet (SUPER + slash) for Hyprland >= 0.57 (Lua config).
+#
+# Lists the binds Hyprland reports (`hyprctl binds -j`) with their descriptions,
+# grouped by "[Category]". Selecting an entry runs it through the BerserkBinds
+# table that hyprland.lua fills: hyprctl dispatch 'BerserkBinds["<modmask>:<key>"]'
 
-pkill -x rofi && exit
+pkill -x rofi && exit 0
+
 scrDir=$(dirname "$(realpath "$0")")
-scrDir="${scrDir:-$HOME/.local/lib/hyde}"
-# shellcheck disable=SC1091
-source "$scrDir/globalcontrol.sh"
+hint_py="$scrDir/keybinds.hint.py"
 
-confDir="${XDG_CONFIG_HOME:-$HOME/.config}"
-keyconfDir="$confDir/hypr"
-kb_hint_conf=("$keyconfDir/hyprland.conf" "$keyconfDir/keybindings.conf" "$keyconfDir/userprefs.conf")
-kb_hint_conf+=("${ROFI_KEYBIND_HINT_CONFIG[@]}")
-
-roDir="$confDir/rofi"
-rofi_config="$roDir/clipboard.rasi"
-
-kb_cache="${HYDE_RUNTIME_DIR:-$XDG_RUNTIME_DIR/hyde}/keybinds_hint.rofi"
-[ -f "$kb_cache" ] && { trap 'keybinds.hint.py --format rofi > "$kb_cache" && echo "Keybind cache updated" ' EXIT; }
-
-output="$(
-  if ! cat "$kb_cache" 2>/dev/null; then
-    keybinds.hint.py --format rofi | tee "$kb_cache"
-  fi
-)"
-wait
+output="$(python3 "$hint_py" --format rofi)"
 if [ -z "$output" ]; then
-  notify-send "Keybind Hint" "Initialization failed."
+  notify-send "Keybind Hint" "Could not read keybinds from Hyprland."
   exit 0
 fi
 
@@ -34,56 +22,26 @@ if ! command -v rofi &>/dev/null; then
   exit 0
 fi
 
-# Rofi widget settings
-hypr_border=${hypr_border:-$(hyprctl -j getoption decoration:rounding | jq '.int')}
-hypr_width=${hypr_width:-$(hyprctl -j getoption general:border_size | jq '.int')}
-wind_border=$((hypr_border * 3 / 2))
-elem_border=$([ "$hypr_border" -eq 0 ] && echo "5" || echo "$hypr_border")
-
-# TODO Dynamic scaling for text and the window >>> I do not know if rofi is capable of this
-kb_hint_width="$ROFI_KEYBIND_HINT_WIDTH"
-kb_hint_height="$ROFI_KEYBIND_HINT_HEIGHT"
-kb_hint_line="$ROFI_KEYBIND_HINT_LINE"
-r_width="width: ${kb_hint_width:-35em};"
-r_height="height: ${kb_hint_height:-35em};"
-r_listview="listview { lines: ${kb_hint_line:-13}; }"
-r_override="window {$r_height $r_width border: ${hypr_width}px; border-radius: ${wind_border}px;} entry {border-radius: ${elem_border}px;} element {border-radius: ${elem_border}px;} ${r_listview} "
-
-# Read hypr font size
-fnt_override=$(gsettings get org.gnome.desktop.interface font-name | awk '{gsub(/'\''/,""); print $NF}')
-fnt_override="configuration {font: \"JetBrainsMono Nerd Font ${fnt_override}\";}"
-
-# Read hypr theme icon
-icon_override=$(gsettings get org.gnome.desktop.interface icon-theme | sed "s/'//g")
-icon_override="configuration {icon-theme: \"${icon_override}\";}"
-#? Actions to do when selected
-selected=$(echo -e "$output" | rofi -dmenu -p \
+selected=$(echo -e "$output" | rofi -dmenu -i -no-custom \
   -theme Arc-Dark \
-  " Keybinds \t\tﴕ Description" \
-  -p -i \
-  -config "${rofi_config}" | sed 's/.*\s*//')
-if [ -z "$selected" ]; then exit 0; fi
-dispatch=$(awk -F ':::' '{print $2}' <<<"$selected" | xargs)
-arg=$(awk -F ':::' '{print $3}' <<<"$selected" | xargs)
+  -p "Keybinds" \
+  -display-columns 1 \
+  -display-column-separator ":::")
+[ -z "$selected" ] && exit 0
+
+action=$(awk -F ':::' '{print $2}' <<<"$selected" | xargs)
 repeat=$(awk -F ':::' '{print $4}' <<<"$selected" | xargs)
 
-# Run the command
-RUN() { case "$(eval "hyprctl dispatch '${dispatch}' '${arg}'")" in *"Not enough arguments"*) exec $0 ;; esac }
-#? If flag is repeat then repeat rofi if not then just execute once
-if [ -n "$dispatch" ] && [ "$(echo "$dispatch" | wc -l)" -eq 1 ]; then
-  if [ "$repeat" = repeat ]; then
-    while true; do
-      repeat_command=$(echo -e "Repeat" | rofi -dmenu -no-custom -p - "[Enter] repeat; [ESC] exit" -config "${confDir}/rofi/notification.rasi") #? Needed a separate Rasi ? Dunno how to make; Maybe Something like confirmation rasi for buttons Yes and No then the -p will be the Question like Proceed? Repeat?
-      if [ "$repeat_command" = "Repeat" ]; then
-        # Repeat the command here
-        RUN
-      else
-        exit 0
-      fi
-    done
-  else
+# Category headers and separators carry no action: reopen the list.
+[ -z "$action" ] && exec "$0"
+
+RUN() { hyprctl dispatch "BerserkBinds[\"${action}\"]" >/dev/null; }
+
+RUN
+if [ "$repeat" = repeat ]; then
+  while true; do
+    choice=$(echo "Repeat" | rofi -dmenu -no-custom -theme Arc-Dark -p "[Enter] repeat; [Esc] exit")
+    [ "$choice" = "Repeat" ] || exit 0
     RUN
-  fi
-else
-  exec $0
+  done
 fi
