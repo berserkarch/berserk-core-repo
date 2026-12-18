@@ -1,0 +1,8 @@
+# Berserk Arch i3 defaults.
+#
+# Installed by berserk-config-i3wm in /usr/share/berserkarch/configs/i3 and
+# updated with the package. ~/.config/i3/config includes this file and
+# comes after it, so the user's own settings win. Each part of the
+# defaults is a file in conf.d/, read in name order.
+
+include conf.d/*.conf
