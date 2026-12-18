@@ -1,7 +1,7 @@
 # Changelog
 
 **Repository:** [berserk-core-src](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src.git)
-**Generated:** 2026-12-18 17:31:57
+**Generated:** 2026-12-18 17:38:00
 **Path:** `/home/musashi/projects/berserkarch/berserk-packages/berserk-core-src`
 
 ## December 2026
@@ -12,6 +12,14 @@
 - **Added new version x3** ([2220fcf](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/2220fcf22f63ac06a0125762db6cf0093b88ea78)) - *Gaurav Raj* `2026-12-18 14:39` *(65 files, +468/-3518)*
 - **Added new version x2** ([653ba4e](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/653ba4e286ab4f221dde087489fb570fd97d66dc)) - *Gaurav Raj* `2026-12-18 12:57` *(43 files, +3/-1174)*
 - **Added new version** ([64c38fb](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/64c38fb980fb98bf15aa05616dc2640e4b02009f)) - *Gaurav Raj* `2026-12-18 12:42` *(12 files, +688/-93)*
+
+### 📦 Dependencies
+
+- **Updated changelog** ([9e6ef1f](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/9e6ef1f63aaf6be41d484af2425d5ab1090bbfd0)) - *Gaurav Raj* `2026-12-18 17:33` *(1 files, +348/-3)*
+
+### 🔧 Other Changes
+
+- **Removed berserk-welcome** ([d41735f](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/d41735fadd5eb8ffd8a74d65098e915b01d037d5)) - *Gaurav Raj* `2026-12-18 17:37` *(4 files, +0/-37)*
 
 ## September 2026
 
