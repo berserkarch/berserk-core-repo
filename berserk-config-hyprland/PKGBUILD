@@ -2,7 +2,7 @@
 
 pkgname=berserk-config-hyprland
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Default Hyprland configuration for Berserk Arch"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-hyprland"
@@ -11,8 +11,8 @@ depends=('hyprland>=0.57' 'sddm' 'waybar' 'rofi' 'awww' 'xclip' 'wl-clipboard' '
 # These ship the same shared desktop files (dconf, GTK/Qt themes, dunst, xsettingsd, nwg-look, gtkrc)
 conflicts=('berserk-config-dwm' 'berserk-config-i3wm' 'berserk-config-openbox')
 optdepends=('virtualbox-guest-utils: VirtualBox guest integration (autostarted by vm.lua)'
-            'open-vm-tools: VMware guest integration (autostarted by vm.lua)'
-            'spice-vdagent: QEMU/KVM guest integration (autostarted by vm.lua)')
+  'open-vm-tools: VMware guest integration (autostarted by vm.lua)'
+  'spice-vdagent: QEMU/KVM guest integration (autostarted by vm.lua)')
 
 source=()
 sha256sums=()
