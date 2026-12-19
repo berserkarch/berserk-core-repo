@@ -32,31 +32,13 @@ _migrate_users() {
   done
 }
 
-# Fix commands the old BerserkArch waybar config shipped that no longer work:
-# "hyprctl dispatch workspace +1" (dispatch takes Lua since Hyprland 0.57) and
-# the HyDE scripts volumecontrol.sh / brightnesscontrol.sh, which were never
-# packaged. Only these exact lines are rewritten; the rest is left as it is.
-_fix_waybar() {
-  getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 { print $6 }' |
-  while read -r home; do
-    cfg="$home/.config/waybar/config"
-    [ -f "$cfg" ] || continue
-    grep -qE 'hyprctl dispatch workspace [+-]1|volumecontrol\.sh|brightnesscontrol\.sh' "$cfg" || continue
-    sed -i \
-      -e "s|\"hyprctl dispatch workspace -1\"|\"hyprctl dispatch 'hl.dsp.focus({ workspace = \\\\\"-1\\\\\" })'\"|" \
-      -e "s|\"hyprctl dispatch workspace +1\"|\"hyprctl dispatch 'hl.dsp.focus({ workspace = \\\\\"+1\\\\\" })'\"|" \
-      -e 's|"brightnesscontrol.sh i 1"|"brightnessctl -e4 -n2 set 1%+"|' \
-      -e 's|"brightnesscontrol.sh d 1"|"brightnessctl -e4 -n2 set 1%-"|' \
-      -e 's|"volumecontrol.sh -o m"|"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"|' \
-      -e 's|"volumecontrol.sh -o i"|"wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"|' \
-      -e 's|"volumecontrol.sh -o d"|"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"|' \
-      -e 's|"volumecontrol.sh -i m"|"wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"|' \
-      -e 's|"volumecontrol.sh -i i"|"wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 5%+"|' \
-      -e 's|"volumecontrol.sh -i d"|"wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"|' \
-      -e "/\"on-click-right\": \"volumecontrol.sh -s ''\",/d" \
-      "$cfg"
-    echo "  -> updated waybar commands in $cfg"
-  done
+# 0.3.0 replaced waybar, dunst and cliphist with Berserker. Their configs in
+# users' homes are left alone (they're the users' files); they just aren't
+# started any more.
+_note_berserker() {
+  echo "  -> Berserker is now the desktop shell (bar, notifications, clipboard,"
+  echo "     lock). It starts at your next Hyprland login; waybar, dunst and"
+  echo "     cliphist are no longer started. Its shortcuts are in Settings > Binds."
 }
 
 # Hyprland watches its config files and reloads when they change. While pacman
@@ -90,6 +72,8 @@ post_install() {
 post_upgrade() {
   _system_setup
   _migrate_users
-  _fix_waybar
   _reload_hyprland
+  if [ "$(vercmp "$2" 0.3.0-1)" -lt 0 ]; then
+    _note_berserker
+  fi
 }

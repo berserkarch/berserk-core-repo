@@ -37,9 +37,12 @@ local menu        = "rlaunch"
 ---- AUTOSTART ----
 -------------------
 
+-- Berserker is the desktop shell: bar, dock, notifications, clipboard
+-- history, lock screen and idle. It sets and restores the wallpaper through
+-- awww, so the default is only shown until the user has picked one.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("awww-daemon & sleep 1 && awww img /usr/share/backgrounds/berserkarch/berserkarch.png")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd('awww-daemon & sleep 1 && { [ -f "${XDG_STATE_HOME:-$HOME/.local/state}/berserker/wallpaper.json" ] || awww img /usr/share/backgrounds/berserkarch/berserkarch.png; }')
+    hl.exec_cmd("berserker")
 end)
 
 
@@ -75,14 +78,17 @@ hl.env("WAYLAND_DISPLAY", "wayland-1")
 
 hl.config({
     general = {
-        gaps_in  = 3,
-        gaps_out = 3,
+        gaps_in  = 2,
+        gaps_out = 4,
 
         border_size = 2,
 
+        -- Berserker Default (Tokyonight): Berserker writes the same look,
+        -- themed, once it runs (Settings > Compositor); these values are the
+        -- first-login and no-Berserker fallback.
         col = {
-            active_border   = "rgb(595959)",
-            inactive_border = "rgba(3b3b3be6)", -- was rgba(59,59,59,0.9) (decimal RGB)
+            active_border   = "rgb(87abf8)",
+            inactive_border = "rgb(272937)",
         },
 
         resize_on_border = false,
@@ -92,24 +98,28 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 1,
+        rounding       = 16,
         rounding_power = 2,
 
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
 
         shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = "rgba(1a1a1aee)",
+            enabled        = true,
+            range          = 8,
+            render_power   = 3,
+            color          = "rgba(00000080)",
+            color_inactive = "rgba(00000080)",
         },
 
         blur = {
-            enabled  = true,
-            size     = 3,
-            passes   = 1,
-            vibrancy = 0.1696,
+            enabled           = true,
+            size              = 4,
+            passes            = 2,
+            ignore_opacity    = true,
+            new_optimizations = true,
+            vibrancy          = 0,
+            special           = true,
         },
     },
 
@@ -211,7 +221,6 @@ bind(key(mainMod, "Return"),        hl.dsp.exec_cmd(terminal),    "[Apps] Termin
 bind(key(mainMod, "E"),             hl.dsp.exec_cmd(fileManager), "[Apps] File manager")
 bind(key(mainMod, "Space"),         hl.dsp.exec_cmd(menu),        "[Apps] App launcher")
 bind(key(mainMod, "CTRL + p"),      hl.dsp.exec_cmd("slaunch"),   "[Apps] slaunch")
-bind(key(mainMod, "V"),             hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 -theme Arc-Dark | cliphist decode | wl-copy"), "[Apps] Clipboard history")
 bind(key(mainMod, "slash"),         hl.dsp.exec_cmd("pkill -x rofi || /usr/share/berserkarch/scripts/keybinds_hint.sh c"), "[Apps] Keybind cheat sheet")
 bind(key(mainMod, "M"),             hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), "[Session] Exit Hyprland")
 
@@ -339,3 +348,24 @@ hl.window_rule({
 ---------------
 
 require("berserk.extra")
+
+
+-------------------
+---- BERSERKER ----
+-------------------
+
+-- Berserker writes its shortcuts (SUPER+SHIFT+V clipboard, SUPER+D dashboard, a
+-- tap of SUPER for the launcher, ...) and the look from its Settings >
+-- Compositor to ~/.config/berserker/hyprland.lua. Load it for every user.
+-- Skipped when the user's own hyprland.lua loads it already (from
+-- `berserker install hyprland`), so nothing is bound twice. Your settings
+-- after the require line in ~/.config/hypr/hyprland.lua still win.
+do
+    local config = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
+    local f = io.open(config .. "/hypr/hyprland.lua", "r")
+    local user = f and f:read("a") or ""
+    if f then f:close() end
+    if not user:find("berserker/hyprland.lua", 1, true) then
+        pcall(dofile, config .. "/berserker/hyprland.lua")
+    end
+end
