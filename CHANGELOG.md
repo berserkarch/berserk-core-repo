@@ -1,13 +1,14 @@
 # Changelog
 
 **Repository:** [berserk-core-src](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src.git)
-**Generated:** 2026-12-18 17:49:47
+**Generated:** 2026-12-19 18:20:09
 **Path:** `/home/musashi/projects/berserkarch/berserk-packages/berserk-core-src`
 
 ## December 2026
 
 ### 🚀 Major Changes
 
+- **Berserk-config-hyprland 0.3.0: Berserker as the desktop shell** ([58fec10](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/58fec105d9b9778a7771d73e3b85a1ef707fe29b)) - *Gaurav Raj* `2026-12-19 18:19` *(9 files, +66/-782)*
 - **Removed openbox, calamares and installer scripts** ([6f94f0d](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/6f94f0d57ec7319de6422c7dfbd6af6ecbe6c04c)) - *Gaurav Raj* `2026-12-18 17:28` *(149 files, +0/-12129)*
 - **Added new version x3** ([2220fcf](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/2220fcf22f63ac06a0125762db6cf0093b88ea78)) - *Gaurav Raj* `2026-12-18 14:39` *(65 files, +468/-3518)*
 - **Added new version x2** ([653ba4e](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/653ba4e286ab4f221dde087489fb570fd97d66dc)) - *Gaurav Raj* `2026-12-18 12:57` *(43 files, +3/-1174)*
@@ -15,6 +16,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([fa87ee3](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/fa87ee32865dc91b7ea98205e7fd61d6deacc174)) - *Gaurav Raj* `2026-12-18 17:50` *(1 files, +3/-1)*
 - **Updated falconia to 0.2.1** ([00b2866](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/00b28664fbb669e338745957b1631db424655040)) - *Gaurav Raj* `2026-12-18 17:49` *(1 files, +3/-3)*
 - **Updated changelog** ([c0208bc](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/c0208bc8c1ce8b4d4187c79c32cbe2fb56505477)) - *Gaurav Raj* `2026-12-18 17:38` *(1 files, +9/-1)*
 - **Updated changelog** ([9e6ef1f](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/9e6ef1f63aaf6be41d484af2425d5ab1090bbfd0)) - *Gaurav Raj* `2026-12-18 17:33` *(1 files, +348/-3)*
