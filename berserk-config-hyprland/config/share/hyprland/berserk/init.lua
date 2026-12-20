@@ -40,9 +40,11 @@ local menu        = "rlaunch"
 -- Berserker is the desktop shell: bar, dock, notifications, clipboard
 -- history, lock screen and idle. It sets and restores the wallpaper through
 -- awww, so the default is only shown until the user has picked one.
+-- vm.wrap: on vmwgfx (VirtualBox/VMware) its GPU-rendered windows are
+-- rejected by Hyprland, so it starts with software GL there (see vm.lua).
 hl.on("hyprland.start", function()
     hl.exec_cmd('awww-daemon & sleep 1 && { [ -f "${XDG_STATE_HOME:-$HOME/.local/state}/berserker/wallpaper.json" ] || awww img /usr/share/backgrounds/berserkarch/berserkarch.png; }')
-    hl.exec_cmd("berserker")
+    hl.exec_cmd(vm.wrap("berserker"))
 end)
 
 
@@ -59,7 +61,6 @@ hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
-hl.env("WAYLAND_DISPLAY", "wayland-1")
 
 
 -----------------------

@@ -1,7 +1,7 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk-config-hyprland
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Default Hyprland configuration for Berserk Arch"
 arch=('any')
