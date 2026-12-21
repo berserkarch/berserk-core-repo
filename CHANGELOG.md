@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 13:51:56
+**Generated:** 2026-12-21 14:26:24
 
 ## December 2026
 
@@ -27,6 +27,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([ad95de8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ad95de813c5837aff83efd1901e4c2b30e929921)) - *Gaurav Raj* `2026-12-21 13:52` *(1 files, +3/-1)*
 - **Updated changelog** ([65654e7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/65654e782d64a514ef914fbfa56727ea85ba0048)) - *Gaurav Raj* `2026-12-21 13:31` *(1 files, +3/-1)*
 - **Updated changelog** ([837815f](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/837815f18b65777c08b60aa7cb2bdb638fd961e3)) - *Gaurav Raj* `2026-12-21 12:47` *(1 files, +4/-1)*
 - **Updated changelog** ([e0b93a5](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/e0b93a5bc0c86c37bfd17ecee115531bd2123c3a)) - *Gaurav Raj* `2026-12-21 11:09` *(1 files, +3/-1)*
@@ -44,6 +45,7 @@
 
 ### 🔧 Other Changes
 
+- **I3wm 0.1.0-15, xfce 0.6.0-2, hyprland 0.3.1-2: depend on their berserker half** ([a2c2e12](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a2c2e120fe342675bd6b38ad0dd1121af4f92a0d)) - *Gaurav Raj* `2026-12-21 14:25` *(3 files, +6/-6)*
 - **Berserk-mirrorlist 0.2.0: Cloudflare R2 mirror first** ([c929ba5](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c929ba58bffce370e028cee6dfe8345ab69e29b4)) - *Gaurav Raj* `2026-12-21 13:30` *(2 files, +6/-4)*
 - **Berserk-rofi 0.2.0: themes read in place, dwm logout** ([cd1e0d7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/cd1e0d753a3bd4a93b4b65d300a1b228084c9054)) - *Gaurav Raj* `2026-12-21 12:43` *(11 files, +115/-27)*
 - **Berserk-config-dwm 0.2.0: ship dwm built, defaults read in place** ([8032550](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8032550a21d08086a503f6dfff15c43f943005a5)) - *Gaurav Raj* `2026-12-21 12:43` *(9 files, +214/-52)*
