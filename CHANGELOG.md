@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 19:12:21
+**Generated:** 2026-12-21 20:21:34
 
 ## December 2026
 
@@ -34,6 +34,8 @@
 
 ### 📦 Dependencies
 
+- **Updated falconia to 0.2.7** ([3c3e066](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/3c3e0666c498479f842d95d8a448443dc3849601)) - *Gaurav Raj* `2026-12-21 20:21` *(1 files, +2/-2)*
+- **Updated changelog** ([ab00920](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ab009207e8f955f99647769c5d5daf0f748c4007)) - *Gaurav Raj* `2026-12-21 19:12` *(1 files, +3/-1)*
 - **Updated falconia to 0.2.6** ([90f811b](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/90f811b765021a0f9e52b56248150fdeebb9851d)) - *Gaurav Raj* `2026-12-21 19:12` *(1 files, +2/-2)*
 - **Updated changelog** ([afb8191](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/afb8191b3ebebc11b91df1570c6ce029d961a869)) - *Gaurav Raj* `2026-12-21 19:05` *(1 files, +3/-1)*
 - **Updated changelog** ([a146f6e](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a146f6e8e13fa7a64f227cacf79397d6eebbe7e8)) - *Gaurav Raj* `2026-12-21 18:33` *(1 files, +3/-1)*
@@ -62,6 +64,7 @@
 
 ### 🔧 Other Changes
 
+- **Berserk 0.2.7-1: berserk fix, replaces berserk-btweak, binary in /usr/bin** ([6882627](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/6882627979c374902da15a05887615c1980e6b65)) - *Gaurav Raj* `2026-12-21 20:18` *(1 files, +8/-6)*
 - **Session env via /etc/profile.d; /etc/environment back to pam** ([a0466fe](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a0466fecca766575647f10b376679789feeca9d8)) - *Gaurav Raj* `2026-12-21 18:33` *(11 files, +127/-36)*
 - **Berserk-config-hyprland 0.3.1-3: drop the openbox conflict and unused xclip, xdotool** ([8e2d926](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8e2d926ebbf5371abb3c30a217f79a93c747f89c)) - *Gaurav Raj* `2026-12-21 14:40` *(1 files, +3/-3)*
 - **Berserk-grub-theme 0.1.0-9: theme in the grub.d drop-in, grub.cfg from an alpm hook** ([d7771ce](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/d7771ce1419616368d23220800cb4d9232366155)) - *Gaurav Raj* `2026-12-21 14:40` *(3 files, +28/-6)*
