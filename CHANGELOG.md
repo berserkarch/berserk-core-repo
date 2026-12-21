@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 23:19:40
+**Generated:** 2026-12-22 01:08:28
 
 ## December 2026
 
@@ -32,8 +32,13 @@
 - **Berserk-hooks 0.1.6: working os-release URLs; README: R2 mirror** ([b158cf5](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b158cf598bcd0d65204b09ea9ee03cfa834ea074)) - *Gaurav Raj* `2026-12-21 13:46` *(3 files, +31/-17)*
 - **README: fetch the package signing key, not the commit key** ([c9af1a4](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c9af1a493c4ad2a42de9b3a13a8c671c3a9b4959)) - *Gaurav Raj* `2026-12-21 11:25` *(1 files, +2/-2)*
 
+### 🧪 Tests
+
+- **Berserk-user-config 0.2.2-1, berserk-config-wm-common 0.1.2-1: i3 test fixes** ([98d8bf4](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/98d8bf4aa81f25f75607782f45152f871981a1fe)) - *Gaurav Raj* `2026-12-22 01:07` *(5 files, +14/-5)*
+
 ### 📦 Dependencies
 
+- **Updated changelog** ([f6a9f20](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f6a9f203cb0081119c0e08a4fa7447b8416e535e)) - *Gaurav Raj* `2026-12-21 23:19` *(1 files, +3/-1)*
 - **Updated changelog** ([8ce29ab](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8ce29ab2b83e407ad9633f2b3ecb3a11e72ea0e6)) - *Gaurav Raj* `2026-12-21 20:49` *(1 files, +3/-1)*
 - **Updated falconia to 0.2.8** ([aeca309](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/aeca309dc2b221d7a39d91e9c22b089a432b6cff)) - *Gaurav Raj* `2026-12-21 20:49` *(1 files, +2/-2)*
 - **Updated changelog** ([08c57c0](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/08c57c0cbdc110aec5aeb754503c0ebf6968161d)) - *Gaurav Raj* `2026-12-21 20:21` *(1 files, +4/-1)*
