@@ -1,0 +1,5 @@
+# Berserk Arch's zsh defaults (oh-my-zsh, theme, plugins, aliases) are
+# updated with the berserk-user-config package: keep this line.
+source /usr/share/berserkarch/zsh/zshrc
+
+# Your own settings go below; they win over the defaults.

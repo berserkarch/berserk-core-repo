@@ -1,3 +1,7 @@
+# Berserk Arch zsh defaults (berserk-user-config), updated with the package.
+# Don't edit: ~/.zshrc sources this file, and what you put below that line
+# there wins. To stop using these defaults, remove the line.
+
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
@@ -102,7 +106,7 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-alias ls=exa
+alias ls=eza
 export PATH="$PATH:$HOME/go/bin:/$HOME/.local/bin:$HOME/.cargo/bin:$GEM_HOME/bin"
 
 export PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 # python specific setup

@@ -2,12 +2,12 @@
 
 pkgname=berserk-config-hyprland
 pkgver=0.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Default Hyprland configuration for Berserk Arch"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-hyprland"
 license=('GPL3')
-depends=('hyprland>=0.57' 'sddm' 'berserker-wayland>=0.2.3-2' 'awww' 'wl-clipboard' 'berserk-config-wm-common' 'qt5-wayland' 'qt6-wayland' 'kvantum' 'xdg-desktop-portal-hyprland' 'plasma-integration' 'hyprland-qt-support' 'hyprqt6engine' 'hyprpolkitagent' 'kitty' 'thunar' 'jq' 'pacman-contrib' 'python' 'libnotify' 'pavucontrol' 'wireplumber' 'brightnessctl' 'playerctl')
+depends=('hyprland>=0.57' 'sddm' 'berserker-wayland>=0.2.3-2' 'awww' 'wl-clipboard' 'berserk-config-wm-common' 'qt5-wayland' 'qt6-wayland' 'kvantum' 'xdg-desktop-portal-hyprland' 'plasma-integration' 'hyprland-qt-support' 'hyprpolkitagent' 'kitty' 'thunar' 'jq' 'pacman-contrib' 'python' 'libnotify' 'pavucontrol' 'wireplumber' 'brightnessctl' 'playerctl')
 optdepends=('virtualbox-guest-utils: VirtualBox guest integration (autostarted by vm.lua)'
   'open-vm-tools: VMware guest integration (autostarted by vm.lua)'
   'spice-vdagent: QEMU/KVM guest integration (autostarted by vm.lua)')
@@ -23,9 +23,8 @@ package() {
   install -d "${pkgdir}/${berserkconfig}/scripts"
 
   # Berserker is the bar, notification server and locker: no waybar, dunst or
-  # hyprlock config. Only the small user hyprland.lua (and the qt6 engine file).
+  # hyprlock config. Only the small user hyprland.lua.
   install -Dm644 "${startdir}/config/user/hypr/hyprland.lua" "${pkgdir}/etc/skel/.config/hypr/hyprland.lua"
-  install -Dm644 "${startdir}/config/user/hypr/hyprqt6engine.conf" "${pkgdir}/etc/skel/.config/hypr/hyprqt6engine.conf"
   # GTK, Qt and dconf theming comes from berserk-config-wm-common.
   cp -r "${startdir}/config/scripts" "${pkgdir}/${berserkconfig}/"
   # Hyprland defaults, loaded by ~/.config/hypr/hyprland.lua with require("berserk")

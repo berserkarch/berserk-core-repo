@@ -1,7 +1,0 @@
-post_install() {
-  echo "You have to execute 'cp /etc/skel/.zshrc ~/.zshrc' to use it."
-}
-
-post_remove() {
-  echo "Please remove ~/.zshrc to avoid errors."
-}

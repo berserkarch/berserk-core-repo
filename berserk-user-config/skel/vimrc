@@ -1,0 +1,5 @@
+" Berserk Arch's vim defaults (plugins via vim-plug, keys, theme) are
+" updated with the berserk-user-config package: keep this line.
+source /usr/share/berserkarch/vim/vimrc
+
+" Your own settings go below; they win over the defaults.

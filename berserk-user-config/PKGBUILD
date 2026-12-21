@@ -1,49 +1,93 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk-user-config
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Default User configuration for Berserk Arch"
+pkgdesc="Berserk Arch's per-user defaults for every edition: zsh, tmux, vim, LazyVim, kitty, Firefox, Qt, fonts"
 arch=('any')
-url="https://github.com/thehackersbrain/berserk-config-xfce"
+url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src"
 license=('GPL3')
-depends=()
-
-source=(
-  'berserk-config-xfce::git+https://gitlab.com/berserkarch/beserk-config-src/berserk-config-xfce.git'
+depends=(
+  # zsh (oh-my-zsh, plugins; `ls` is eza)
+  'zsh' 'oh-my-zsh-git' 'zsh-syntax-highlighting' 'zsh-autosuggestions' 'eza'
+  # tmux and tpm (tpm fetches plugins with git)
+  'tmux>=1.9' 'bash' 'git'
+  # LazyVim
+  'neovim' 'fzf' 'ripgrep' 'fd'
+  # Firefox policies and start page
+  'firefox'
 )
+makedepends=('git')
+# These were merged into this package (0.2.0).
+provides=('berserk-omz' 'berserk-tpm-tmux' 'berserk-lazyvim' 'berserk-firefox-defaults')
+conflicts=('berserk-omz' 'berserk-tpm-tmux' 'berserk-lazyvim' 'berserk-firefox-defaults')
+replaces=('berserk-omz' 'berserk-tpm-tmux' 'berserk-lazyvim' 'berserk-firefox-defaults')
+# root's ~/.vimrc is a stub this package owns; keep root's own edits
+backup=('root/.vimrc')
+
+_tpm_tag=v3.1.0
+source=("tpm::git+https://github.com/tmux-plugins/tpm.git#tag=${_tpm_tag}"
+  "lazyvim::git+https://github.com/LazyVim/starter.git")
+sha256sums=('8eb7d0f0477d4e5046778931fdae3d3b2ad74c3bc7cea114e228560a3200672a'
+  'SKIP')
 
 install="$pkgname.install"
-sha256sums=('SKIP')
-berserkconfig="usr/share/berserkarch"
 
+# Layout: every default is read in place, from /usr/share or /etc, so package
+# updates reach every user. Where a program can't read a system default by
+# itself, /etc/skel gets a small stub that sources it, and the user's own
+# settings go below that line. Nothing here writes to users' homes.
 package() {
-  install -d "${pkgdir}/etc/skel/.config"
-  install -d "${pkgdir}/${berserkconfig}/home"
-  install -d "${pkgdir}/${berserkconfig}/scripts"
-  install -dm755 "${pkgdir}/usr/share"
-  install -d "${pkgdir}/etc/xdg/"
+  local src="$startdir" share="$pkgdir/usr/share/berserkarch"
 
-  install -Dm755 "${srcdir}/berserk-config-xfce/bupdate" "${pkgdir}/usr/local/bin/bupdate"
-  install -Dm755 "${srcdir}/berserk-config-xfce/blfix" "${pkgdir}/usr/local/bin/blfix"
-  cp -r "${srcdir}/berserk-config-xfce/kitty" "${pkgdir}/etc/skel/.config/"
-  cp -r "${srcdir}/berserk-config-xfce/sublime-text" "${pkgdir}/etc/skel/.config/"
+  # Session defaults (EDITOR, BROWSER, GTK_THEME, XCURSOR_THEME, PATH)
+  install -Dm644 "$src/profile.d/berserkarch.sh" "$pkgdir/etc/profile.d/berserkarch.sh"
 
-  mkdir -p "${pkgdir}/usr/share/backgrounds/xfce/"
-  cp "${srcdir}/berserk-config-xfce/arch.png" "${pkgdir}/usr/share/backgrounds/xfce/arch.png"
-  cp "${srcdir}/berserk-config-xfce/berserkarch.png" "${pkgdir}/usr/share/backgrounds/xfce/berserkarch.png"
-  cp "${srcdir}/berserk-config-xfce/profile.png" "${pkgdir}/usr/share/backgrounds/xfce/profile.png"
-  cp "${srcdir}/berserk-config-xfce/.vimrc" "${pkgdir}/etc/skel/"
-  cp -r "${srcdir}/berserk-config-xfce/fonts" "${pkgdir}/usr/share/"
-  cp -r "${srcdir}/berserk-config-xfce"/qt{5,6}ct "${pkgdir}/etc/xdg/"
-  # Session defaults (EDITOR, BROWSER, GTK_THEME, XCURSOR_THEME, PATH) for
-  # every edition; /etc/environment stays pam's
-  install -Dm644 "${startdir}/profile.d/berserkarch.sh" "${pkgdir}/etc/profile.d/berserkarch.sh"
-  install -Dm644 "${srcdir}/berserk-config-xfce/.vimrc" "${pkgdir}/root/.vimrc"
+  # zsh: defaults in /usr/share, sourced by the skel ~/.zshrc
+  install -Dm644 "$src/zsh/zshrc" "$share/zsh/zshrc"
+  install -Dm644 "$src/zsh/berserkarch.zsh-theme" "$pkgdir/usr/share/oh-my-zsh/themes/berserkarch.zsh-theme"
+  install -Dm644 "$src/skel/zshrc" "$pkgdir/etc/skel/.zshrc"
 
-  cp -r "${pkgdir}/etc/skel/" "${pkgdir}/${berserkconfig}/home/"
-  cp -r "${srcdir}/berserk-config-xfce/data/" "${pkgdir}/${berserkconfig}/"
-  mkdir -p "${pkgdir}/etc/sudoers.d/"
-  cp "${srcdir}/berserk-config-xfce/01_pw_feedback" "${pkgdir}/etc/sudoers.d/01_pw_feedback"
-  install -Dm644 "${srcdir}/berserk-config-xfce/icons/default/index.theme" "${pkgdir}/usr/share/icons/default/index.theme.ba"
+  # tmux: defaults in /usr/share, sourced by the skel ~/.tmux.conf; tpm runs
+  # from /usr/share and installs plugins into ~/.tmux/plugins
+  install -Dm644 "$src/tmux/tmux.conf" "$share/tmux/tmux.conf"
+  install -Dm644 "$src/skel/tmux.conf" "$pkgdir/etc/skel/.tmux.conf"
+  install -d "$pkgdir/usr/share/tmux-plugin-manager"
+  cp -r "$srcdir"/tpm/* "$pkgdir/usr/share/tmux-plugin-manager/"
+
+  # vim: defaults in /usr/share, sourced by ~/.vimrc (new users and root)
+  install -Dm644 "$src/vim/vimrc" "$share/vim/vimrc"
+  install -Dm644 "$src/skel/vimrc" "$pkgdir/etc/skel/.vimrc"
+  install -Dm644 "$src/skel/vimrc" "$pkgdir/root/.vimrc"
+
+  # LazyVim: nvim runs $XDG_CONFIG_DIRS/nvim/init.lua while the user has no
+  # config of their own (next to neovim's own sysinit.vim there)
+  install -d "$pkgdir/etc/xdg/nvim"
+  cp -r "$srcdir"/lazyvim/* "$pkgdir/etc/xdg/nvim/"
+
+  # kitty: used while the user has no ~/.config/kitty/kitty.conf
+  install -Dm644 -t "$pkgdir/etc/xdg/kitty" "$src"/kitty/*.conf
+
+  # Firefox: system policies (Firefox reads /etc/firefox/policies first) and
+  # the start page they point to
+  install -Dm644 "$src/firefox/policies.json" "$pkgdir/etc/firefox/policies/policies.json"
+  install -Dm644 "$src/firefox/startpage.html" "$share/startpage.html"
+
+  # qt5ct/qt6ct: copied once into a home by the Qt plugin when the user has
+  # none (used on XFCE; the WM editions ship their own via skel)
+  install -Dm644 "$src/qt5ct/qt5ct.conf" "$pkgdir/etc/xdg/qt5ct/qt5ct.conf"
+  install -Dm644 "$src/qt6ct/qt6ct.conf" "$pkgdir/etc/xdg/qt6ct/qt6ct.conf"
+
+  # Sublime Text: its user preferences can only be a copy
+  install -Dm644 "$src/sublime-text/Preferences.sublime-settings" \
+    "$pkgdir/etc/skel/.config/sublime-text/Packages/User/Preferences.sublime-settings"
+
+  # Fonts used by Berserk Arch's themes and configs
+  install -Dm644 -t "$pkgdir/usr/share/fonts/berserkarch" "$src"/fonts/*
+
+  # sudo: password feedback
+  install -Dm440 "$src/sudoers/01_pw_feedback" "$pkgdir/etc/sudoers.d/01_pw_feedback"
+
+  # blfix: makes /etc/locale.conf's LANG UTF-8
+  install -Dm755 "$src/scripts/blfix" "$pkgdir/usr/bin/blfix"
 }

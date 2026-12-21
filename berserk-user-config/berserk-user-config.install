@@ -1,7 +1,4 @@
-## -----------------------------------
-update_cursor_theme() {
-  mv /usr/share/icons/default/index.theme.ba /usr/share/icons/default/index.theme
-}
+# berserk-user-config.install
 
 # Until berserk-user-config 0.1.3 and berserk-config-hyprland 0.3.2, both
 # packages moved their own file over /etc/environment, which belongs to pam
@@ -40,13 +37,40 @@ _restore_pam_environment() {
   esac
 }
 
-post_install() {
-  update_cursor_theme
+# Until 0.2.0, berserk-firefox-defaults copied its policies.json into
+# /usr/lib/firefox/distribution and its distribution.ini over the one the
+# firefox package owns. The policies now live in /etc/firefox/policies (read
+# first) and the bookmarks are a policy, so put Firefox's directory back: our
+# policies.json goes, and firefox's own distribution.ini returns (else new
+# profiles would get the bookmarks twice). Only files still exactly as we
+# shipped them are touched.
+_restore_firefox_distribution() {
+  d=/usr/lib/firefox/distribution
+  if [ -f "$d/policies.json" ] && [ "$(sha256sum <"$d/policies.json" | cut -d' ' -f1)" = \
+    cb94a281ea6eaff14ac8bb6ffef42eecedef18849a5e159056788eaa4ebe92f7 ]; then
+    rm -f "$d/policies.json"
+  fi
+  if [ -f "$d/distribution.ini" ] && [ "$(sha256sum <"$d/distribution.ini" | cut -d' ' -f1)" = \
+    825b34d1a358b3abfd77c24c338d5b5df942ba2eb81e954ee0ef5c5f93371469 ]; then
+    printf '%s\n' '[Global]' 'id=archlinux' 'version=1.0' 'about=Mozilla Firefox for Arch Linux' '' \
+      '[Preferences]' 'app.distributor=archlinux' 'app.distributor.channel=firefox' \
+      'app.partner.archlinux=archlinux' >"$d/distribution.ini"
+  fi
 }
 
 post_upgrade() {
-  update_cursor_theme
   if [ "$(vercmp "$2" 0.1.3-1)" -lt 0 ]; then
     _restore_pam_environment
+  fi
+  if [ "$(vercmp "$2" 0.2.0-1)" -lt 0 ]; then
+    _restore_firefox_distribution
+    cat <<'MSG'
+==> berserk-user-config now holds Berserk Arch's zsh, tmux, LazyVim and Firefox
+    defaults (it replaces berserk-omz, -tpm-tmux, -lazyvim, -firefox-defaults).
+    They're read in place, so updates reach you: zsh, tmux and vim through a
+    one-line stub in ~/.zshrc, ~/.tmux.conf and ~/.vimrc (see /etc/skel), and
+    LazyVim and kitty while you have no ~/.config/nvim or ~/.config/kitty.
+    Your current files are left as they are.
+MSG
   fi
 }
