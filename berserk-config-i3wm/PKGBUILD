@@ -2,12 +2,12 @@
 
 pkgname=berserk-config-i3wm
 pkgver=0.1.0
-pkgrel=14
+pkgrel=15
 pkgdesc="Default i3 configuration for Berserk Arch, with the Berserker shell"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-i3wm"
 license=('GPL3')
-depends=('i3-wm' 'sddm' 'xclip' 'xdotool' 'qt5ct' 'qt6ct' 'xdg-desktop-portal-gtk' 'xsettingsd' 'picom' 'polkit-kde-agent' 'upower' 'berserker' 'i3lock-color' 'libinput-gestures')
+depends=('i3-wm' 'sddm' 'xclip' 'xdotool' 'qt5ct' 'qt6ct' 'xdg-desktop-portal-gtk' 'xsettingsd' 'picom' 'polkit-kde-agent' 'upower' 'berserker-x11>=0.2.3-2' 'i3lock-color' 'libinput-gestures')
 
 source=()
 sha256sums=()

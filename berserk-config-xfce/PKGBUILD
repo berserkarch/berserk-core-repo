@@ -2,7 +2,7 @@
 
 pkgname=berserk-config-xfce
 pkgver=0.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Default XFCE configuration for Berserk Arch"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-xfce"
@@ -13,7 +13,7 @@ license=('GPL3')
 # xfce4-screensaver (lock), xfce4-power-manager (idle, caffeine),
 # xfce4-session (logout).
 depends=(
-  'berserker>=0.2.3'
+  'berserker-x11>=0.2.3-2' # Berserker and its X11 tools
   'xfce4-session'
   'xfwm4'
   'xfdesktop'
