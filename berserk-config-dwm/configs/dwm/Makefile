@@ -35,11 +35,11 @@ install: all
 	cp -f dwm ${DESTDIR}${PREFIX}/bin/bdwm
 	chmod 755 ${DESTDIR}${PREFIX}/bin/bdwm
 	mkdir -p ${DESTDIR}${MANPREFIX}/man1
-	sed "s/VERSION/${VERSION}/g" < dwm.1 > ${DESTDIR}${MANPREFIX}/man1/dwm.1
-	chmod 644 ${DESTDIR}${MANPREFIX}/man1/dwm.1
+	sed "s/VERSION/${VERSION}/g" < dwm.1 > ${DESTDIR}${MANPREFIX}/man1/bdwm.1
+	chmod 644 ${DESTDIR}${MANPREFIX}/man1/bdwm.1
 
 uninstall:
 	rm -f ${DESTDIR}${PREFIX}/bin/bdwm\
-		${DESTDIR}${MANPREFIX}/man1/dwm.1
+		${DESTDIR}${MANPREFIX}/man1/bdwm.1
 
 .PHONY: all clean dist install uninstall

@@ -1,0 +1,20 @@
+# sha256 of every file berserk-config-dwm 0.1.x installed, by version.
+# Paths under $HOME are untouched copies of skel; 'config.h' is the
+# config.h the old install script made from config.def.h.
+76f8bfe1803021de8bab4d9aa86392b49d49713a55571b219cf5dee9ebc77526  .config/dunst/dunstrc
+67b6b1d6668fb233f27d51060b0226d35b565812b8c1f365a14ab4cbf7cdbae5  .config/dwmbar/bar.sh
+bef8e2d3cead85c453f3f829695aa6d51129326dedaf3af4f521624e3e7a340d  .config/dwmbar/bar.sh
+d75bbc110be29f3b8617275c0c224b62f683eb05e3808feb2de623b98b8556a7  .config/dwmbar/bar_themes/catppuccin
+f0a72d7c89e2b1b3ee03c0c28b24f487289064423c2838a71091c4307237dea3  .config/dwmbar/bar_themes/dracula
+3dfc0de482c3ce86fd42e6a867cae5cc4b8fd260039034afd7a8ec4b93361935  .config/dwmbar/bar_themes/everforest
+ce7883a6527168e7efaa31fb25d3623e061b0f8de5970766ba8d4f7eeea9e3e6  .config/dwmbar/bar_themes/gruvchad
+f2d7fbd6232c30ee61869afe818355ad0506d8b018f90af868943e2ede64b865  .config/dwmbar/bar_themes/nord
+2948651a87403eabbbbd2cf5dcc4b09bd4b752cad1d1c3dc42540b4fb6b4cc51  .config/dwmbar/bar_themes/onedark
+e786c98a0017b26218b944d0e398e9ae679f076cb6cee8d1ea7f486cd0a2ca35  .config/dwmbar/bar_themes/tokyonight
+a7eae4b274ee75033d18f8589c4b54cf8bf1838768e9660ab12f6fd50607509b  .config/dwmbar/bar_themes/tundra
+b54531ac885b7f26f32be6ac7f59c8c075915832c6dcbd661be774846050ec40  config.h
+c7b0e70f00c440abebe4386d9c706b3aea2747943db6ba708e02edffba8952a8  config.h
+ed42125a3c8fbedb1b405693df38cae00dba07178e36c5ff77c718c12567f97e  config.h
+aaa683881883b0683d23bc510261fb6f133f7ba00a298a454f226da15be7cd77  .config/picom/picom.conf
+11cea35ea1546501f1d5359091795f1cfc696121bd0751f5da0ccad7486e96e1  .xprofile
+9f21eeb5023a37b9dc45b02ed9671848c50348bc4e8b17febd8a21f9ed036f80  .xprofile

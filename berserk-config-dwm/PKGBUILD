@@ -1,43 +1,65 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk-config-dwm
-pkgver=0.1.0
-pkgrel=5
-pkgdesc="Default DWM configuration for BerserkArch"
-arch=('any')
-url="https://github.com/berserkarch/berserk-core-repo"
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="DWM edition for BerserkArch: dwm, dwmbar and their defaults"
+arch=('x86_64')
+url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src"
 license=('GPL3')
+options=('!debug')
 depends=('dash' 'sddm' 'xclip' 'xdotool' 'qt5ct' 'qt6ct'
   'xdg-desktop-portal-gtk' 'dunst' 'xsettingsd' 'polkit-kde-agent'
-  'imlib2' 'picom' 'feh' 'acpi' 'rofi' 'berserk-rofi'
-  'wmname' 'libx11' 'libxft' 'libxinerama' 'xorg-xsetroot')
+  'picom' 'feh' 'acpi' 'rofi' 'berserk-rofi' 'wmname' 'xorg-xsetroot'
+  'xorg-xrdb' 'procps-ng'
+  'libx11' 'libxft' 'libxinerama' 'libxrender' 'fontconfig' 'imlib2')
+# Both ship the same theming files (qt5ct, qt6ct, nwg-look, gtkrc-2.0, dconf)
+# until they move into a shared package.
+conflicts=('berserk-config-i3wm')
 
 source=()
 sha256sums=()
 
 install="$pkgname.install"
 
+build() {
+  rm -rf "$srcdir/dwm"
+  cp -r "$startdir/configs/dwm" "$srcdir/dwm"
+  cd "$srcdir/dwm"
+  rm -f config.h
+  # makepkg's portable flags in place of config.mk's -march=native, which is
+  # kept for users who build their own copy on their own machine.
+  make CFLAGS="$CFLAGS -std=c99 -pedantic -Wall -Wno-deprecated-declarations \${INCS} \${CPPFLAGS}" \
+    LDFLAGS="$LDFLAGS \${LIBS}"
+}
+
 package() {
-  install -d "${pkgdir}/etc/skel/.config"
-  install -d "${pkgdir}/usr/share/berserkarch/"
+  local cfg="$startdir/configs"
+  local share="$pkgdir/usr/share/berserkarch/dwm"
 
-  cp -r "${startdir}/configs/dwm/" "${pkgdir}/usr/share/berserkarch/"
+  # dwm itself: /usr/bin/bdwm and bdwm(1)
+  make -C "$srcdir/dwm" PREFIX=/usr DESTDIR="$pkgdir" install
 
-  install -Dm755 "${startdir}/configs/scripts/launch-dwm" "${pkgdir}/usr/share/berserkarch/scripts/launch-dwm"
-  install -Dm755 "${startdir}/configs/scripts/fetch" "${pkgdir}/usr/share/berserkarch/scripts/fetch"
+  # Its source, for users who build their own (see launch-dwm)
+  install -d "$share"
+  cp -r "$cfg/dwm" "$share/src"
+  rm -f "$share/src/config.h"
 
-  cp -r "${startdir}/configs/dunst" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/configs/qt5ct" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/configs/qt6ct" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/configs/dwmbar" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/configs/gtk-3.0" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/configs/gtk-4.0" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/configs/xsettingsd" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/configs/nwg-look" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/configs/dconf" "${pkgdir}/etc/"
+  # Session defaults, read in place: a user's own file wins (see launch-dwm)
+  cp -r "$cfg/dwmbar" "$share/dwmbar"
+  install -Dm644 "$cfg/picom.conf" "$share/picom.conf"
+  install -Dm644 "$cfg/dunst/dunstrc" "$pkgdir/etc/dunst/dunstrc.d/50-berserkarch.conf"
+  install -Dm644 "$cfg/migrations/0.1.sha256" "$share/migrations/0.1.sha256"
 
-  install -Dm644 "${startdir}/configs/gtkrc-2.0" "${pkgdir}/etc/skel/.gtkrc-2.0"
-  install -Dm644 "${startdir}/configs/picom.conf" "${pkgdir}/etc/skel/.config/picom/picom.conf"
-  install -Dm644 "${startdir}/configs/xprofile" "${pkgdir}/etc/skel/.xprofile"
-  install -Dm644 "${startdir}/configs/dwm.desktop" "${pkgdir}/usr/share/xsessions/dwm.desktop"
+  install -Dm755 "$cfg/scripts/launch-dwm" "$pkgdir/usr/share/berserkarch/scripts/launch-dwm"
+  install -Dm755 "$cfg/scripts/fetch" "$pkgdir/usr/share/berserkarch/scripts/fetch"
+  install -Dm644 "$cfg/dwm.desktop" "$pkgdir/usr/share/xsessions/dwm.desktop"
+
+  # Toolkit theming, shared with the i3 and Hyprland editions; moves to a
+  # common package in the packaging cleanup.
+  install -d "$pkgdir/etc/skel/.config"
+  cp -r "$cfg/qt5ct" "$cfg/qt6ct" "$cfg/gtk-3.0" "$cfg/gtk-4.0" \
+    "$cfg/xsettingsd" "$cfg/nwg-look" "$pkgdir/etc/skel/.config/"
+  install -Dm644 "$cfg/gtkrc-2.0" "$pkgdir/etc/skel/.gtkrc-2.0"
+  cp -r "$cfg/dconf" "$pkgdir/etc/"
 }

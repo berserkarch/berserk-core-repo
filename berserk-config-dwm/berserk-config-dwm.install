@@ -1,13 +1,42 @@
 # berserk-config-dwm.install
+
 post_install() {
   dconf update
-  echo "==> Compiling DWM for your system..."
-  cd /usr/share/berserkarch/dwm
-  make clean
-  make install
-  echo "==> DWM compiled and installed to /usr/local/bin/dwm"
+  cat <<'MSG'
+==> dwm is /usr/bin/bdwm. To build your own (keybinds, colours, patches),
+    see the comment at the top of /usr/share/berserkarch/scripts/launch-dwm.
+MSG
 }
 
 post_upgrade() {
-  post_install
+  dconf update
+
+  # 0.1.x compiled dwm in place, as root, at every install and upgrade: into
+  # /usr/local/bin/bdwm, leaving its build files in /usr/share/berserkarch/dwm.
+  # dwm now ships built in the package, so those go.
+  if [ "$(vercmp "$2" 0.2.0)" -lt 0 ]; then
+    old=/usr/share/berserkarch/dwm
+    rm -f /usr/local/bin/bdwm /usr/local/share/man/man1/dwm.1
+
+    # config.h was made from config.def.h once and then never updated, so it
+    # matches some shipped config.def.h unless someone edited it. Keep edits.
+    if [ -f "$old/config.h" ]; then
+      h=$(sha256sum <"$old/config.h" | cut -d' ' -f1)
+      if ! grep -qxF "$h  config.h" "$old/migrations/0.1.sha256"; then
+        mkdir -p /etc/berserkarch
+        mv "$old/config.h" /etc/berserkarch/dwm-config.h.old
+        echo "==> Your edited dwm config.h was saved to /etc/berserkarch/dwm-config.h.old."
+        echo "    Build your own dwm from it: see the top of /usr/share/berserkarch/scripts/launch-dwm."
+      fi
+    fi
+    rm -f "$old/config.h" "$old/dwm" "$old"/*.o
+
+    cat <<'MSG'
+==> dwm now comes built in the package (/usr/bin/bdwm), so updates to its
+    keybinds and settings reach you. Your bar, picom and dunst configs are
+    read from the package too, unless you changed your own copy: at your next
+    dwm login, copies still exactly as shipped are removed so the defaults
+    apply. See the top of /usr/share/berserkarch/scripts/launch-dwm.
+MSG
+  fi
 }

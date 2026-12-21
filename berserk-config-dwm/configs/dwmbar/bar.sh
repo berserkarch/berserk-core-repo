@@ -6,7 +6,8 @@
 interval=0
 
 # load colors
-. $HOME/.config/dwmbar/bar_themes/tundra
+# (next to this script, so a copy in ~/.config/dwmbar uses its own themes)
+. "$(dirname "$0")/bar_themes/tundra"
 
 cpu() {
   cpu_val=$(grep -o "^[^ ]*" /proc/loadavg)

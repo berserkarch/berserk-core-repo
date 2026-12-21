@@ -1,7 +1,104 @@
 #!/bin/sh
+# Berserk Arch dwm session (berserk-config-dwm). SDDM runs this when you pick
+# "dwm" at the login screen.
+#
+# ── Your own dwm ─────────────────────────────────────────────────────────────
+# dwm is configured at compile time, so the package ships it built
+# (/usr/bin/bdwm) along with its full source (/usr/share/berserkarch/dwm/src).
+# To change keybinds, colours, layouts or patches, build your own copy:
+#
+#   sudo pacman -S --needed base-devel
+#   cp -r /usr/share/berserkarch/dwm/src ~/.config/dwm
+#   cd ~/.config/dwm
+#   $EDITOR config.def.h              # keybinds, colours, rules, gaps, ...
+#   make PREFIX="$HOME/.local" install  # installs ~/.local/bin/bdwm
+#
+# then log out and back in. This script runs ~/.local/bin/bdwm when it exists,
+# else /usr/bin/bdwm, so package updates never overwrite your build. To go back
+# to the default dwm, delete ~/.local/bin/bdwm. (After editing config.def.h,
+# run `rm -f config.h` before `make`: config.h is only made when it's missing.)
+#
+# ── Your own bar, compositor and notifications ───────────────────────────────
+# The rest works the same way: a file of your own wins over the default.
+#
+#   bar        ~/.config/dwmbar/bar.sh     default /usr/share/berserkarch/dwm/dwmbar
+#   picom      ~/.config/picom/picom.conf  default /usr/share/berserkarch/dwm/picom.conf
+#   dunst      ~/.config/dunst/dunstrc     default /etc/dunst/dunstrc.d/50-berserkarch.conf
+#   wallpaper  ~/.fehbg (made by `feh --bg-fill <image>`)
+#
+# To start from the defaults: cp -r /usr/share/berserkarch/dwm/dwmbar ~/.config/
+# Login commands of your own go in ~/.xprofile, which SDDM runs before this.
 
-xrdb merge ~/.Xresources
-xbacklight -set 10 &
-picom &
+SHARE=/usr/share/berserkarch/dwm
+uid=$(id -u)
 
-while type bdwm >/dev/null; do bdwm && continue || break; done
+running() { pgrep -u "$uid" -f "$1" >/dev/null 2>&1; }
+
+# ── One-time cleanup after upgrading from 0.1.x ──────────────────────────────
+# 0.1.x copied its configs into every new home, so they never got updates.
+# Copies that are still exactly as shipped are removed, so the defaults above
+# take over; anything you changed stays and keeps winning.
+migrate_0_1() {
+  marker="${XDG_STATE_HOME:-$HOME/.local/state}/berserkarch/dwm-defaults-0.2.0"
+  list="$SHARE/migrations/0.1.sha256"
+  [ -e "$marker" ] || [ ! -r "$list" ] && return 0
+
+  untouched() {
+    h=$({ sha256sum <"$HOME/$1"; } 2>/dev/null | cut -d' ' -f1)
+    grep -qxF "$h  $1" "$list"
+  }
+
+  for f in .xprofile .config/dunst/dunstrc .config/picom/picom.conf; do
+    [ -f "$HOME/$f" ] && untouched "$f" && rm -f "$HOME/$f"
+  done
+
+  # dwmbar only as a whole: one changed file means it's yours.
+  if [ -d "$HOME/.config/dwmbar" ] &&
+    find "$HOME/.config/dwmbar" -type f | while IFS= read -r p; do
+      untouched "${p#"$HOME"/}" || exit 1
+    done; then
+    rm -rf "$HOME/.config/dwmbar"
+  fi
+
+  rmdir "$HOME/.config/dunst" "$HOME/.config/picom" 2>/dev/null
+  mkdir -p "$(dirname "$marker")" && : >"$marker"
+}
+migrate_0_1
+
+# ── Session ──────────────────────────────────────────────────────────────────
+[ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"
+command -v xbacklight >/dev/null && xbacklight -set 10 &
+
+export _JAVA_AWT_WM_NONREPARENTING=1
+wmname LG3D
+
+# Each one is skipped when it's already running (e.g. started by ~/.xprofile).
+if ! running '^picom'; then
+  if [ -f "$HOME/.config/picom/picom.conf" ] || [ -f "$HOME/.config/picom.conf" ]; then
+    picom &
+  else
+    picom --config "$SHARE/picom.conf" &
+  fi
+fi
+
+if [ -x "$HOME/.fehbg" ]; then
+  "$HOME/.fehbg" &
+else
+  feh --no-fehbg --bg-fill /usr/share/backgrounds/berserkarch/berserkarch.png &
+fi
+
+command -v spice-vdagent >/dev/null && ! running '^spice-vdagent' && spice-vdagent
+running '^xsettingsd' || xsettingsd &
+running polkit-kde-authentication-agent-1 || /usr/lib/polkit-kde-authentication-agent-1 &
+
+bar="$HOME/.config/dwmbar/bar.sh"
+[ -f "$bar" ] || bar="$SHARE/dwmbar/bar.sh"
+running 'dwmbar/bar.sh' || dash "$bar" &
+
+# ── dwm ──────────────────────────────────────────────────────────────────────
+# Restarting dwm (it exits 0) starts it again; quitting (non-zero) ends the
+# session.
+bdwm() {
+  if [ -x "$HOME/.local/bin/bdwm" ]; then "$HOME/.local/bin/bdwm"; else /usr/bin/bdwm; fi
+}
+while bdwm; do :; done
