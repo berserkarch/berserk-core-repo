@@ -1,8 +1,0 @@
-update_state() {
-  rm -rf /var/lib/sddm/state.conf
-  cp /etc/sddm.conf.d/default-state.conf /var/lib/sddm/state.conf
-}
-
-post_install() {
-  update_state
-}

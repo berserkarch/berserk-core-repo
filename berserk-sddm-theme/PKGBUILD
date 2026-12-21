@@ -1,22 +1,20 @@
-# Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
-
 pkgname=berserk-sddm-theme
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Berserk Arch Theme for SDDM'
 arch=('any')
-url="https://github.com/berserkarch/bersekr-sddm-theme"
+url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/tree/main/berserk-sddm-theme"
 license=('GPL')
 depends=('sddm' 'qt6-svg' 'qt6-virtualkeyboard' 'qt6-multimedia-ffmpeg')
-makedepends=('git')
-install=berserk-sddm-theme.install
-backup=('etc/sddm.conf')
+options=(!strip !emptydirs !debug)
 
+# The theme is selected by a drop-in in /etc/sddm.conf.d, so /etc/sddm.conf
+# stays the user's. Fonts go in their own folder; fontconfig's pacman hook
+# rebuilds the font cache, so no install script is needed.
 package() {
-  install -dm 755 $pkgdir/usr/share/sddm/themes/
-  install -dm 755 $pkgdir/usr/share/fonts/
-  install -d $pkgdir/etc/sddm.conf.d/
-  cp $startdir/berserk.conf $pkgdir/etc/sddm.conf.d/berserk.conf
-  cp -r --no-preserve=ownership $startdir/theme/berserk-sddm-theme/ $pkgdir/usr/share/sddm/themes/
-  cp -r --no-preserve=ownership $startdir/theme/berserk-sddm-theme/Fonts/ $pkgdir/usr/share/fonts
+  install -Dm644 "$startdir/berserk.conf" "$pkgdir/etc/sddm.conf.d/berserk.conf"
+  install -dm755 "$pkgdir/usr/share/sddm/themes"
+  cp -r --no-preserve=ownership "$startdir/theme/berserk-sddm-theme" "$pkgdir/usr/share/sddm/themes/"
+  install -dm755 "$pkgdir/usr/share/fonts/berserk-sddm-theme"
+  cp -r --no-preserve=ownership "$startdir"/theme/berserk-sddm-theme/Fonts/. "$pkgdir/usr/share/fonts/berserk-sddm-theme/"
 }
