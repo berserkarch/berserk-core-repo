@@ -1,7 +1,7 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=falconia
-pkgver=0.2.7
+pkgver=0.2.8
 pkgrel=1
 pkgdesc='Terminal based installer for BerserkArch'
 arch=('any')
@@ -13,7 +13,7 @@ source=(
   "${pkgname}-linux-amd64::https://github.com/berserkarch/falconia/releases/download/v${pkgver}/${pkgname}-linux-amd64"
 )
 
-sha256sums=('a3c7c433daa9e44bcb6f478d1a4b92646e18d00be421ddec77e081e1e17af9ec')
+sha256sums=('68c422c452d02e55115969c02a855f28538189c8251a0e8512fb12a864a1886b')
 
 package() {
   cd "$srcdir"
