@@ -1,0 +1,52 @@
+#!/bin/sh
+# Starts Berserker, the Berserk Arch XFCE edition's shell, from
+# /etc/xdg/autostart/berserker.desktop, at every XFCE login.
+
+vendor=/etc/xdg/xdg-berserkarch
+state="${XDG_STATE_HOME:-$HOME/.local/state}/berserkarch"
+
+# Once per user: hand settings that still have their old default back to the
+# package. Up to 0.5.8 the edition copied its whole xfconf config into new
+# homes, so those users hold a frozen copy of every default and never see a
+# change. Since 0.6.0 the defaults live in $vendor (see
+# /etc/profile.d/berserkarch-xfce.sh). Each setting whose value is still
+# exactly what 0.5.8 shipped is reset, so it follows the package from now
+# on; anything the user changed is left alone. This also frees Super+D,
+# Super+T and Super+Tab for Berserker.
+migrate_old_defaults() {
+    list=/usr/share/berserkarch/xfce/xfconf-0.5.8-defaults.tsv
+    marker="$state/xfce-defaults-0.6.0"
+    [ -f "$marker" ] && return 0
+    [ -r "$list" ] || return 0
+    command -v xfconf-query >/dev/null 2>&1 || return 0
+    # Only when the vendor defaults are active: a reset without them would
+    # fall back to plain XFCE's defaults instead of Berserk Arch's.
+    case ":${XDG_CONFIG_DIRS}:" in
+        *:"$vendor":*) ;;
+        *) return 0 ;;
+    esac
+
+    tab=$(printf '\t')
+    while IFS="$tab" read -r channel property value; do
+        [ -n "$channel" ] || continue
+        current=$(xfconf-query -c "$channel" -p "$property" 2>/dev/null) || continue
+        [ "$current" = "$value" ] && xfconf-query -c "$channel" -p "$property" -r 2>/dev/null
+    done < "$list"
+
+    mkdir -p "$state" && : > "$marker"
+}
+
+migrate_old_defaults
+
+# Berserker is the panel here, so xfce4-panel goes: `berserker install xfce`
+# takes it out of this user's session (a user-level xfconf value; undo with
+# `berserker remove xfce`), and the panel of this login is told to quit.
+# New accounts never start it: the vendor xfce4-session defaults leave it
+# out of the Failsafe session.
+berserker install xfce >/dev/null 2>&1
+# --quit waits for a panel to answer, so only ask a running one, and not
+# for long
+if pgrep -x -u "$(id -u)" xfce4-panel >/dev/null 2>&1; then
+    timeout 5 xfce4-panel --quit >/dev/null 2>&1
+fi
+exec berserker

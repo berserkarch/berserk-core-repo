@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Berserker
+Comment=Berserk Arch desktop shell: bar, launcher and notifications
+Exec=/usr/share/berserkarch/scripts/berserker-xfce-start
+Icon=berserkarch-logo
+OnlyShowIn=XFCE;

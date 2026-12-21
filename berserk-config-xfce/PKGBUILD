@@ -1,33 +1,50 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <me@thehackersbrain.xyz>
 
 pkgname=berserk-config-xfce
-pkgver=0.5.8
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Default XFCE configuration for Berserk Arch"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-xfce"
 _url=https://gitlab.com/berserkarch/berserk-packages/berserk-core/-/raw/main/$pkgname
 license=('GPL3')
-depends=('berserk-polybar')
-
-source=(
-  'https://gitlab.com/kalilinux/packages/kali-themes/-/raw/kali/master/etc/xdg/picom.conf'
-  'https://gitlab.com/kalilinux/packages/kali-themes/-/raw/kali/master/etc/lightdm/lightdm-gtk-greeter.conf'
+# Berserker is the shell (bar, launcher, notifications); it wraps XFCE's
+# own tools: xfdesktop (wallpaper), xfsettingsd (shortcuts), xflock4 and
+# xfce4-screensaver (lock), xfce4-power-manager (idle, caffeine),
+# xfce4-session (logout).
+depends=(
+  'berserker>=0.2.3'
+  'xfce4-session'
+  'xfwm4'
+  'xfdesktop'
+  'xfce4-settings'
+  'xfconf'
+  'xfce4-power-manager'
+  'xfce4-screensaver'
 )
+# Berserker replaces polybar, which only this edition used: pacman offers
+# to remove it on upgrade. Not `replaces`: that would offer this package to
+# every system with polybar installed, XFCE or not.
+conflicts=('berserk-polybar')
 
-sha256sums=('f05d2e93d4266589effcf9abbf6959e78407cb09584c86a1aac18388daf9a688'
-            '78fabf72657c713ec1722b22371ede6c374c73d90a17d12ac9899d694deea0f2')
+# No LightDM greeter config or picom config any more (both came from Kali's
+# themes): the edition logs in through SDDM (berserk-sddm-theme), and xfwm4
+# composites itself.
 berserkconfig="usr/share/berserkarch"
 
 install="$pkgname.install"
 
 package() {
-  install -d "${pkgdir}/etc/skel/.config"
-  install -d "${pkgdir}/${berserkconfig}/home"
+  # xfconf defaults, read before XFCE's own (/etc/profile.d script below);
+  # nothing goes into /etc/skel, so updates reach every user
+  local vendor="${pkgdir}/etc/xdg/xdg-berserkarch"
+  install -d "${vendor}/xfce4"
+  cp -r "${startdir}/xfce4/xfconf" "${vendor}/xfce4/"
+  install -Dm644 "${startdir}/profile.d/berserkarch-xfce.sh" "${pkgdir}/etc/profile.d/berserkarch-xfce.sh"
 
-  install -Dm644 "${srcdir}/lightdm-gtk-greeter.conf" "${pkgdir}/etc/lightdm/lightdm-gtk-greeter.conf.new"
-  install -Dm644 "${srcdir}/picom.conf" "${pkgdir}/etc/xdg/picom.conf.new"
-  cp -r "${startdir}/xfce4" "${pkgdir}/etc/skel/.config/"
-
-  cp -r "${pkgdir}/etc/skel/" "${pkgdir}/${berserkconfig}/home/"
+  # Berserker starts with every XFCE login, existing users included; its
+  # start script also moves 0.5.8 users onto the defaults above (once)
+  install -Dm644 "${startdir}/autostart/berserker.desktop" "${pkgdir}/etc/xdg/autostart/berserker.desktop"
+  install -Dm755 "${startdir}/scripts/berserker-xfce-start" "${pkgdir}/${berserkconfig}/scripts/berserker-xfce-start"
+  install -Dm644 "${startdir}/migrations/xfconf-0.5.8-defaults.tsv" "${pkgdir}/${berserkconfig}/xfce/xfconf-0.5.8-defaults.tsv"
 }
