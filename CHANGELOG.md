@@ -2,12 +2,13 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 17:37:20
+**Generated:** 2026-12-21 18:17:01
 
 ## December 2026
 
 ### 🚀 Major Changes
 
+- **Berserk-config-wm-common 0.1.0-1; dwm 0.2.0-2, i3wm 0.1.0-17, hyprland 0.3.1-5** ([a48887a](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a48887aba2d774bf9c250d838ae17d21e09fe5d3)) - *Gaurav Raj* `2026-12-21 18:16` *(39 files, +158/-366)*
 - **Rofi is dwm-only; drop berserkarch-omz** ([51ff562](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/51ff56221e05cab866679f73eb9eef9c30e99930)) - *Gaurav Raj* `2026-12-21 14:59` *(11 files, +9/-514)*
 - **Updated changelog** ([3386fcf](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/3386fcfc5ffc14688c04f8d64cc0c9815519e7be)) - *Gaurav Raj* `2026-12-21 12:29` *(1 files, +328/-324)*
 - **Berserk-config-xfce 0.6.0: Berserker as the desktop shell, OTA defaults** ([9c9b2b7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/9c9b2b70559fc93a10dc0a3725b836d073b6d93d)) - *Gaurav Raj* `2026-12-21 10:59` *(10 files, +554/-121)*
@@ -32,6 +33,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([2db4cb1](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/2db4cb1fcffbae09a8b1878d9095732016e02a24)) - *Gaurav Raj* `2026-12-21 17:37` *(1 files, +6/-1)*
 - **Updated changelog** ([e5c16ed](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/e5c16ed885d4d8bf60d772310d611f687bce1e2a)) - *Gaurav Raj* `2026-12-21 15:02` *(1 files, +4/-1)*
 - **Updated falconia to 0.2.5** ([0d2a4fe](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/0d2a4fe8ad94164204163ccccf97beb7abd6c515)) - *Gaurav Raj* `2026-12-21 15:02` *(1 files, +2/-2)*
 - **Updated changelog** ([cadf1ee](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/cadf1eeb25d0a2a98490ce76ad96375610aaea42)) - *Gaurav Raj* `2026-12-21 14:43` *(1 files, +6/-1)*
