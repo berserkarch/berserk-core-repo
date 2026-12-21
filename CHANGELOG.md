@@ -1,13 +1,14 @@
 # Changelog
 
 **Repository:** [berserk-core-src](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src.git)
-**Generated:** 2026-12-20 19:12:03
+**Generated:** 2026-12-21 11:00:31
 **Path:** `/home/musashi/projects/berserkarch/berserk-packages/berserk-core-src`
 
 ## December 2026
 
 ### 🚀 Major Changes
 
+- **Berserk-config-xfce 0.6.0: Berserker as the desktop shell, OTA defaults** ([9c9b2b7](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/9c9b2b70559fc93a10dc0a3725b836d073b6d93d)) - *Gaurav Raj* `2026-12-21 10:59` *(10 files, +554/-121)*
 - **Berserk-config-hyprland 0.3.0: Berserker as the desktop shell** ([58fec10](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/58fec105d9b9778a7771d73e3b85a1ef707fe29b)) - *Gaurav Raj* `2026-12-19 18:19` *(9 files, +66/-782)*
 - **Removed openbox, calamares and installer scripts** ([6f94f0d](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/6f94f0d57ec7319de6422c7dfbd6af6ecbe6c04c)) - *Gaurav Raj* `2026-12-18 17:28` *(149 files, +0/-12129)*
 - **Added new version x3** ([2220fcf](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/2220fcf22f63ac06a0125762db6cf0093b88ea78)) - *Gaurav Raj* `2026-12-18 14:39` *(65 files, +468/-3518)*
@@ -20,6 +21,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([239cdc8](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/239cdc8600ab2c24ebbb12c5849892d66fc684d8)) - *Gaurav Raj* `2026-12-20 19:12` *(1 files, +3/-1)*
 - **Updated changelog** ([15bd248](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/15bd248ba39333795a4372c988c820b0a5a3b663)) - *Gaurav Raj* `2026-12-20 18:52` *(1 files, +6/-1)*
 - **Updated changelog** ([e4b26fe](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/e4b26fefc2cf435a4f8d07117801d11e562ebb1b)) - *Gaurav Raj* `2026-12-19 18:28` *(1 files, +3/-1)*
 - **Updated falconia to 0.2.2** ([16cb795](git@gitlab.com:berserkarch/berserk-packages/berserk-core-src/-/commit/16cb79555e28cb04b32d9c1c5173bef5d1688cff)) - *Gaurav Raj* `2026-12-19 18:27` *(1 files, +2/-2)*
