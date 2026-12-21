@@ -2,10 +2,10 @@
 
 pkgname=berserk-config-kde
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Default KDE configuration for Berserk Arch"
 arch=('any')
-url="https://github.com/berserkarch/berserkarch"
+url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/tree/main/berserk-config-kde"
 license=('GPL3')
 
 source=()
@@ -13,10 +13,11 @@ sha256sums=()
 
 package() {
   install -d "${pkgdir}/etc/xdg/"
-  install -d "${pkgdir}/etc/skel/.config/"
   install -d "${pkgdir}/usr/share/"
 
+  # System defaults only: KConfig merges /etc/xdg under the user's
+  # ~/.config files key by key, so updates here reach every user for any
+  # key they haven't changed. A copy in skel would freeze every value.
   cp -r "${startdir}/config/etc/xdg/" "${pkgdir}/etc/"
-  cp -rT "${startdir}/config/etc/xdg/" "${pkgdir}/etc/skel/.config/"
   cp -r "${startdir}/config/usr/share" "${pkgdir}/usr/"
 }
