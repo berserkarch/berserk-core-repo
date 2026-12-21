@@ -61,6 +61,10 @@ hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
+-- The rest (EDITOR, BROWSER, XCURSOR_THEME, PATH) comes from
+-- /etc/profile.d/berserkarch.sh (berserk-user-config); this is the dark
+-- variant of its GTK_THEME
+hl.env("GTK_THEME", "BerserkDark-blue:dark")
 
 
 -----------------------

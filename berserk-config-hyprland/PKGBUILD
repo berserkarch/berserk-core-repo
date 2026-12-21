@@ -1,17 +1,13 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk-config-hyprland
-pkgver=0.3.1
-pkgrel=5
+pkgver=0.3.2
+pkgrel=1
 pkgdesc="Default Hyprland configuration for Berserk Arch"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-hyprland"
 license=('GPL3')
 depends=('hyprland>=0.57' 'sddm' 'berserker-wayland>=0.2.3-2' 'awww' 'wl-clipboard' 'berserk-config-wm-common' 'qt5-wayland' 'qt6-wayland' 'kvantum' 'xdg-desktop-portal-hyprland' 'plasma-integration' 'hyprland-qt-support' 'hyprqt6engine' 'hyprpolkitagent' 'kitty' 'thunar' 'jq' 'pacman-contrib' 'python' 'libnotify' 'pavucontrol' 'wireplumber' 'brightnessctl' 'playerctl')
-# /etc/environment (installed below) sets XDG_SESSION_TYPE=wayland and
-# XDG_CURRENT_DESKTOP=Hyprland for every session, which breaks the X11
-# editions. Drop these once those variables move into Hyprland's own config.
-conflicts=('berserk-config-dwm' 'berserk-config-i3wm')
 optdepends=('virtualbox-guest-utils: VirtualBox guest integration (autostarted by vm.lua)'
   'open-vm-tools: VMware guest integration (autostarted by vm.lua)'
   'spice-vdagent: QEMU/KVM guest integration (autostarted by vm.lua)')
@@ -35,5 +31,4 @@ package() {
   # Hyprland defaults, loaded by ~/.config/hypr/hyprland.lua with require("berserk")
   install -d "${pkgdir}/${berserkconfig}/configs"
   cp -r "${startdir}/config/share/hyprland" "${pkgdir}/${berserkconfig}/configs/"
-  install -Dm644 ${startdir}/config/environment "${pkgdir}/etc/environment.new"
 }

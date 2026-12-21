@@ -14,5 +14,8 @@ case ":${XDG_CURRENT_DESKTOP}:" in
       *) XDG_CONFIG_DIRS="/etc/xdg/xdg-berserkarch${XDG_CONFIG_DIRS:+:$XDG_CONFIG_DIRS}"
          export XDG_CONFIG_DIRS ;;
     esac
+    # Qt apps themed by qt5ct/qt6ct (configs in /etc/xdg/qt*ct from
+    # berserk-user-config); only a default, one already set is kept
+    export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-qt5ct}"
     ;;
 esac

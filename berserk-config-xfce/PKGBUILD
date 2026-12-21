@@ -2,7 +2,7 @@
 
 pkgname=berserk-config-xfce
 pkgver=0.6.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Default XFCE configuration for Berserk Arch"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-xfce"
@@ -21,6 +21,7 @@ depends=(
   'xfconf'
   'xfce4-power-manager'
   'xfce4-screensaver'
+  'qt5ct' 'qt6ct' # Qt theming (profile.d script)
 )
 # Berserker replaces polybar, which only this edition used: pacman offers
 # to remove it on upgrade. Not `replaces`: that would offer this package to
