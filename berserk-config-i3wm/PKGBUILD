@@ -2,7 +2,7 @@
 
 pkgname=berserk-config-i3wm
 pkgver=0.1.0
-pkgrel=15
+pkgrel=16
 pkgdesc="Default i3 configuration for Berserk Arch, with the Berserker shell"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-i3wm"

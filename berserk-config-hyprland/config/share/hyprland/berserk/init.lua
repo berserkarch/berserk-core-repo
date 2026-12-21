@@ -30,7 +30,7 @@ local vm = require("berserk.vm")
 
 local terminal    = vm.wrap("kitty")
 local fileManager = "thunar"
-local menu        = "rlaunch"
+local menu        = "berserker run launcher"
 
 
 -------------------
@@ -197,11 +197,11 @@ hl.device({
 local mainMod = "SUPER"
 local function key(mods, k) return mods .. " + " .. k end
 
--- Every bind goes through bind(): it attaches a description, which the keybind
--- cheat sheet (SUPER + slash) shows, and registers the action in the global
--- BerserkBinds table so the cheat sheet can run it:
+-- Every bind goes through bind(): it attaches a description (shown by
+-- `hyprctl binds`) and registers the action in the global BerserkBinds table,
+-- so it can be run by name:
 --   hyprctl dispatch 'BerserkBinds["<modmask>:<key>"]'
--- Descriptions use "[Category] text"; the cheat sheet groups by category.
+-- Descriptions use "[Category] text".
 BerserkBinds = {}
 local modmasks = { SUPER = 64, ALT = 8, CTRL = 4, CONTROL = 4, SHIFT = 1 }
 
@@ -221,8 +221,6 @@ end
 bind(key(mainMod, "Return"),        hl.dsp.exec_cmd(terminal),    "[Apps] Terminal")
 bind(key(mainMod, "E"),             hl.dsp.exec_cmd(fileManager), "[Apps] File manager")
 bind(key(mainMod, "Space"),         hl.dsp.exec_cmd(menu),        "[Apps] App launcher")
-bind(key(mainMod, "CTRL + p"),      hl.dsp.exec_cmd("slaunch"),   "[Apps] slaunch")
-bind(key(mainMod, "slash"),         hl.dsp.exec_cmd("pkill -x rofi || /usr/share/berserkarch/scripts/keybinds_hint.sh c"), "[Apps] Keybind cheat sheet")
 bind(key(mainMod, "M"),             hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), "[Session] Exit Hyprland")
 
 -- Window
