@@ -15,10 +15,11 @@ readonly ISSUE_FILES=("/etc/issue" "/usr/share/factory/etc/issue")
 
 # URL endpoints
 readonly URL_HOME="${BASE_URL}/"
-readonly URL_DOCS="https://wiki.${BASE_URL#https://}/"
-readonly URL_SUPPORT="${BASE_URL}/support/"
-readonly URL_BUGS="${BASE_URL}/issues/"
-readonly URL_PRIVACY="${BASE_URL}/privacy-policy"
+readonly URL_DOCS="${BASE_URL}/wiki"
+readonly URL_SUPPORT="https://discord.gg/EmY4x2WHf8"
+readonly URL_BUGS="https://github.com/berserkarch/berserkarch-core/issues"
+# The site has no privacy policy page, so Arch's PRIVACY_POLICY_URL line is
+# dropped rather than pointed at one.
 
 # Logging
 log_info() { echo "[INFO] $*" >&2; }
@@ -55,7 +56,7 @@ configure_os_release() {
     -e "s|^BUG_REPORT_URL=.*|BUG_REPORT_URL=${QUOTE}${URL_BUGS}${QUOTE}|"
     -e "s|^ID=.*|ID=${QUOTE}${DISTRO_ID}${QUOTE}|"
     -e "s|^ID_LIKE=.*|ID_LIKE=${QUOTE}arch${QUOTE}|"
-    -e "s|^PRIVACY_POLICY_URL=.*|PRIVACY_POLICY_URL=${QUOTE}${URL_PRIVACY}${QUOTE}|"
+    -e "/^PRIVACY_POLICY_URL=/d"
     -e "s|^ANSI_COLOR=\"\(.*\)\"|ANSI_COLOR=${QUOTE}\1${QUOTE}|"
     -e "s|^LOGO=.*|LOGO=${QUOTE}${DISTRO_ID}-logo${QUOTE}|"
   )
