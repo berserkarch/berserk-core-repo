@@ -2,14 +2,14 @@
 
 pkgname=berserk-config-hyprland
 pkgver=0.3.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Default Hyprland configuration for Berserk Arch"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-hyprland"
 license=('GPL3')
-depends=('hyprland>=0.57' 'sddm' 'berserker-wayland>=0.2.3-2' 'rofi' 'awww' 'xclip' 'wl-clipboard' 'xdotool' 'qt5ct' 'qt6ct' 'qt5-wayland' 'qt6-wayland' 'kvantum' 'xdg-desktop-portal-gtk' 'xdg-desktop-portal-hyprland' 'plasma-integration' 'hyprland-qt-support' 'hyprqt6engine' 'hyprpolkitagent' 'xsettingsd' 'kitty' 'thunar' 'jq' 'pacman-contrib' 'python' 'libnotify' 'berserk-rofi' 'pavucontrol' 'wireplumber' 'brightnessctl' 'playerctl')
+depends=('hyprland>=0.57' 'sddm' 'berserker-wayland>=0.2.3-2' 'rofi' 'awww' 'wl-clipboard' 'qt5ct' 'qt6ct' 'qt5-wayland' 'qt6-wayland' 'kvantum' 'xdg-desktop-portal-gtk' 'xdg-desktop-portal-hyprland' 'plasma-integration' 'hyprland-qt-support' 'hyprqt6engine' 'hyprpolkitagent' 'xsettingsd' 'kitty' 'thunar' 'jq' 'pacman-contrib' 'python' 'libnotify' 'berserk-rofi' 'pavucontrol' 'wireplumber' 'brightnessctl' 'playerctl')
 # These ship the same shared desktop files (dconf, GTK/Qt themes, xsettingsd, nwg-look, gtkrc)
-conflicts=('berserk-config-dwm' 'berserk-config-i3wm' 'berserk-config-openbox')
+conflicts=('berserk-config-dwm' 'berserk-config-i3wm')
 optdepends=('virtualbox-guest-utils: VirtualBox guest integration (autostarted by vm.lua)'
   'open-vm-tools: VMware guest integration (autostarted by vm.lua)'
   'spice-vdagent: QEMU/KVM guest integration (autostarted by vm.lua)')
