@@ -1,23 +1,25 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk
-pkgver=0.1.0
-_pkgver=0.2.6
-pkgrel=7
+pkgver=0.2.7
+pkgrel=1
 pkgdesc='Offensive security tools and container manager for BerserkArch'
 arch=('any')
 url='https://github.com/thehackersbrain/berserk'
 license=(GPLv3)
 depends=(rust cargo nodejs npm ruby git python-pipx go pkgconf openssl base-devel cmake make curl wget jq)
+# btweak's last commands (`fix --gpg`, `fix --db-lck`) are `berserk fix`
+replaces=('berserk-btweak')
+conflicts=('berserk-btweak')
 
 source=(
-  "${pkgname}-linux-amd64::https://github.com/thehackersbrain/berserk/releases/download/v${_pkgver}/${pkgname}-linux-amd64"
+  "${pkgname}-linux-amd64::https://github.com/thehackersbrain/berserk/releases/download/v${pkgver}/${pkgname}-linux-amd64"
 )
 
-sha256sums=('5cb12c2c07c7b2b3eec326b65a6541309a07b603482166f201e580c23be4b3d2')
+sha256sums=('ea28737e5d9b3174b6cde019dd26b46312e21e709aa57c49488fef31b8f887ce')
 
 package() {
   cd "$srcdir"
 
-  install -Dm755 ${pkgname}-linux-amd64 "$pkgdir/usr/local/bin/berserk"
+  install -Dm755 ${pkgname}-linux-amd64 "$pkgdir/usr/bin/berserk"
 }
