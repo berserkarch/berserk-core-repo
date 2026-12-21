@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 20:49:48
+**Generated:** 2026-12-21 23:19:40
 
 ## December 2026
 
@@ -34,6 +34,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([8ce29ab](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8ce29ab2b83e407ad9633f2b3ecb3a11e72ea0e6)) - *Gaurav Raj* `2026-12-21 20:49` *(1 files, +3/-1)*
 - **Updated falconia to 0.2.8** ([aeca309](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/aeca309dc2b221d7a39d91e9c22b089a432b6cff)) - *Gaurav Raj* `2026-12-21 20:49` *(1 files, +2/-2)*
 - **Updated changelog** ([08c57c0](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/08c57c0cbdc110aec5aeb754503c0ebf6968161d)) - *Gaurav Raj* `2026-12-21 20:21` *(1 files, +4/-1)*
 - **Updated falconia to 0.2.7** ([3c3e066](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/3c3e0666c498479f842d95d8a448443dc3849601)) - *Gaurav Raj* `2026-12-21 20:21` *(1 files, +2/-2)*
@@ -66,6 +67,7 @@
 
 ### 🔧 Other Changes
 
+- **Berserk-user-config 0.2.1-1: tpm cloned from upstream, not packaged** ([f2a94ce](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f2a94ce251ffe151c2c3ebabb5d531c64cd5f1f7)) - *Gaurav Raj* `2026-12-21 23:19` *(2 files, +20/-20)*
 - **Berserk 0.2.7-1: berserk fix, replaces berserk-btweak, binary in /usr/bin** ([6882627](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/6882627979c374902da15a05887615c1980e6b65)) - *Gaurav Raj* `2026-12-21 20:18` *(1 files, +8/-6)*
 - **Session env via /etc/profile.d; /etc/environment back to pam** ([a0466fe](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a0466fecca766575647f10b376679789feeca9d8)) - *Gaurav Raj* `2026-12-21 18:33` *(11 files, +127/-36)*
 - **Berserk-config-hyprland 0.3.1-3: drop the openbox conflict and unused xclip, xdotool** ([8e2d926](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8e2d926ebbf5371abb3c30a217f79a93c747f89c)) - *Gaurav Raj* `2026-12-21 14:40` *(1 files, +3/-3)*
