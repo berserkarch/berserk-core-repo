@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
 # Current Theme
-theme="$HOME/.config/rofi/powermenu/style.rasi"
+. /usr/share/berserkarch/scripts/rofi-lib.sh
+theme="$(rofi_theme powermenu/style.rasi)"
 
 # Transparency detection
 if [[ "$DESKTOP_SESSION" == i3* ]] || [ -n "$I3SOCK" ]; then
@@ -46,14 +47,23 @@ run_cmd() {
   elif [[ $1 == '--reboot' ]]; then
     systemctl reboot
   elif [[ $1 == '--hibernate' ]]; then
-    xfce4-session-logout --hibernate
+    if command -v xfce4-session-logout >/dev/null; then
+      xfce4-session-logout --hibernate
+    else
+      systemctl hibernate
+    fi
   elif [[ $1 == '--suspend' ]]; then
-    xfce4-session-logout --suspend
+    if command -v xfce4-session-logout >/dev/null; then
+      xfce4-session-logout --suspend
+    else
+      systemctl suspend
+    fi
   elif [[ $1 == '--logout' ]]; then
     if [[ "$DESKTOP_SESSION" == 'xfce' ]]; then
       xfce4-session-logout --logout
-    elif [[ "$DESKTOP_SESSION" == 'openbox' ]]; then
-      openbox --exit
+    elif [[ "$DESKTOP_SESSION" == 'dwm' ]]; then
+      # launch-dwm ends the session when dwm is killed (a clean exit restarts it)
+      pkill -u "$USER" -x bdwm
     elif [[ "$DESKTOP_SESSION" == 'bspwm' ]]; then
       bspc quit
     elif [[ "$DESKTOP_SESSION" == i3* ]] || [ -n "$I3SOCK" ]; then

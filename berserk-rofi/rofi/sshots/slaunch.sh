@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-theme="$HOME/.config/rofi/sshots/style.rasi"
+. /usr/share/berserkarch/scripts/rofi-lib.sh
+theme="$(rofi_theme sshots/style.rasi)"
 
 # Transparency detection
 if [[ "$DESKTOP_SESSION" == i3* ]] || [ -n "$I3SOCK" ]; then

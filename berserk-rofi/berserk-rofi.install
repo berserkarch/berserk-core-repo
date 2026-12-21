@@ -1,0 +1,12 @@
+# berserk-rofi.install
+
+post_upgrade() {
+  if [ "$(vercmp "$2" 0.2.0)" -lt 0 ]; then
+    cat <<'MSG'
+==> The rofi menus now read their themes from /usr/share/berserkarch/rofi, so
+    updates reach you. A copy of your own in ~/.config/rofi still wins. If
+    yours is untouched since it was installed, it's removed the next time you
+    open a menu, and the defaults apply.
+MSG
+  fi
+}

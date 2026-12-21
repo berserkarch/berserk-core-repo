@@ -2,26 +2,33 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <me@thehackersbrain.xyz>
 
 pkgname=berserk-rofi
-pkgver=0.1.0
-pkgrel=4
-pkgdesc="Calamares configuration files and branding for Berserk Arch"
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Rofi launcher, power menu and screenshot menu for Berserk Arch"
 arch=('any')
 url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/tree/main/berserk-rofi"
 license=('GPL3')
-depends=('rofi' 'maim' 'xclip' 'xdotool' 'viewnior' 'xdotool' 'dunst')
+depends=('rofi' 'maim' 'xclip' 'xdotool' 'viewnior' 'dunst' 'xdg-user-dirs' 'procps-ng')
 source=()
 sha256sums=()
 
-noextract=()
-berserkconfig="usr/share/berserkarch"
+install="$pkgname.install"
 
 package() {
-  install -d "${pkgdir}/etc/skel/.config"
-  cp -r "${startdir}/rofi" "${pkgdir}/etc/skel/.config/"
-  install -Dm755 "${startdir}/rofi/launch.sh" "${pkgdir}/${berserkconfig}/scripts/rlaunch"
-  install -Dm755 "${startdir}/rofi/powermenu/plaunch.sh" "${pkgdir}/${berserkconfig}/scripts/plaunch"
-  install -Dm755 "${startdir}/rofi/sshots/slaunch.sh" "${pkgdir}/${berserkconfig}/scripts/slaunch"
-  install -Dm755 "${startdir}/rofi/claunch" "${pkgdir}/${berserkconfig}/scripts/claunch"
+  local share="${pkgdir}/usr/share/berserkarch"
 
-  cp -r "${pkgdir}/etc/skel/" "${pkgdir}/${berserkconfig}/home/"
+  # Themes and images, read in place; a file of your own under ~/.config/rofi
+  # wins (see rofi-lib.sh).
+  install -d "${share}/rofi"
+  cp -r "${startdir}/rofi/main.rasi" "${startdir}/rofi/images" "${share}/rofi/"
+  install -Dm644 "${startdir}/rofi/powermenu/style.rasi" "${share}/rofi/powermenu/style.rasi"
+  install -Dm644 "${startdir}/rofi/sshots/style.rasi" "${share}/rofi/sshots/style.rasi"
+
+  install -Dm644 "${startdir}/rofi-lib.sh" "${share}/scripts/rofi-lib.sh"
+  install -Dm755 "${startdir}/rofi/launch.sh" "${share}/scripts/rlaunch"
+  install -Dm755 "${startdir}/rofi/powermenu/plaunch.sh" "${share}/scripts/plaunch"
+  install -Dm755 "${startdir}/rofi/sshots/slaunch.sh" "${share}/scripts/slaunch"
+  install -Dm755 "${startdir}/rofi/claunch" "${share}/scripts/claunch"
+
+  install -Dm644 "${startdir}/migrations/0.1.sha256" "${share}/migrations/rofi-0.1.sha256"
 }

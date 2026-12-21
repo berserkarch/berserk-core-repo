@@ -1,0 +1,18 @@
+# sha256 of every file berserk-rofi 0.1.x copied into ~/.config/rofi, by version.
+63805bab98513707f5f02478cecc239fe124f404fe7204ffec71931b92948c8d  .config/rofi/claunch
+b21820f072a911547169dbecf5b50872efb60cf17fd74ededef74c5cac3335ef  .config/rofi/claunch
+cc5315af8c449c8c25a0535000f8db8bd9a481dceb2f371fc4d427fb978b373d  .config/rofi/images/a.png
+f2b719cb45178d0c648d76c8bb02a73199bc905e01fb51c93e359359b4aa69a3  .config/rofi/images/berserk.jpg
+bb030ad348e1c78e416ebcae26ab9507ce4c2c3304e5459fc8295a660462d8eb  .config/rofi/images/berserkS.jpg
+9ea52e652ee754db8f9519290cd70f7325e014f54de1fb55db49aacf725a6398  .config/rofi/images/g.png
+9ecd31067e038191e87bd138c8c8357a33bd53a27e0db593464220795d4410b5  .config/rofi/launch.sh
+9ff5a3525e84886b37f48a804055f91ad13b9e4b3f8181f72cfc1c3746ce3200  .config/rofi/launch.sh
+91f38c4b95a24a2be045385b18e4c6a9d886b485eb3ec3f08cf53920547b16fa  .config/rofi/main.rasi
+e7ebe3eb4ac44d1a84dd4ebfb84a402f04a68bb230c1af37e8f017e8f56a653e  .config/rofi/main.rasi
+328ea0299a1894eff4b495c0721209eee0fe0acccdc50df0552305b3ae74d89d  .config/rofi/powermenu/plaunch.sh
+3a6b86f0ee25d1d1b067b2430f13ec0449498c9cd81abf83047ff6c70b7d30a9  .config/rofi/powermenu/plaunch.sh
+a233749d6a8e01fce4f93b3da7bc648192ec1159631dd56858c83d2db5e66e3a  .config/rofi/powermenu/plaunch.sh
+6cf820fc3e2d43773eae2e751204caf6f90c0598cd25ba2f53292ea27598c228  .config/rofi/powermenu/style.rasi
+64bbfb0b952fadbbced4add6c6bd871536458456f23ed5bfa26a1109c13f0111  .config/rofi/sshots/slaunch.sh
+79af6253afffe5bc3b6ec4f2c7c8b70aa0b95eb82d33d924a8b50b1199d25e0c  .config/rofi/sshots/slaunch.sh
+03256f0de55dfde3ef8608f62b680026dba74ebcd3ab27b62bba0d8b7610b320  .config/rofi/sshots/style.rasi
