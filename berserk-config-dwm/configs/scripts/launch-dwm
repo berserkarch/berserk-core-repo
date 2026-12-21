@@ -88,7 +88,10 @@ else
 fi
 
 command -v spice-vdagent >/dev/null && ! running '^spice-vdagent' && spice-vdagent
-running '^xsettingsd' || xsettingsd &
+# xsettingsd only looks in $XDG_CONFIG_DIRS when it's set, so default it to
+# /etc/xdg for the system defaults (berserk-config-wm-common); a
+# ~/.config/xsettingsd/xsettingsd.conf of your own wins.
+running '^xsettingsd' || XDG_CONFIG_DIRS="${XDG_CONFIG_DIRS:-/etc/xdg}" xsettingsd &
 running polkit-kde-authentication-agent-1 || /usr/lib/polkit-kde-authentication-agent-1 &
 
 bar="$HOME/.config/dwmbar/bar.sh"

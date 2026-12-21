@@ -3,6 +3,31 @@
 All notable changes to berserk-config-i3wm are listed here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.0-17] - 2026-12-21
+
+The GTK, Qt, xsettingsd and dconf theming moved into the new
+`berserk-config-wm-common`, shared with the dwm and Hyprland editions.
+
+### Changed
+
+- Depends on `berserk-config-wm-common` instead of `qt5ct`, `qt6ct`,
+  `xsettingsd` and `xdg-desktop-portal-gtk` (it pulls them in).
+- `/etc/xdg/gtk-{3,4}.0/settings.ini`, `/etc/xdg/xsettingsd/xsettingsd.conf`,
+  the dconf profile and system db, and the skel qt5ct/qt6ct configs are now
+  installed by wm-common, with the same values.
+- `.gtkrc-2.0` is no longer copied into new homes: wm-common installs it as
+  GTK 2's system file, `/etc/gtk-2.0/gtkrc`, so updates reach every user.
+- `HARD-COPIES.md` corrected: qt5ct/qt6ct do read `$XDG_CONFIG_DIRS`, but only
+  to copy it into the home once, so they stay a skel copy.
+
+### Removed
+
+- The skel nwg-look `config`: it held nwg-look's own defaults.
+- `dconf update` from the install script: dconf's pacman hook runs it.
+- With no shared files left, `berserk-config-dwm` 0.2.0-2 no longer
+  conflicts with this package, so both editions can be installed. Hyprland
+  still conflicts with both, because of its `/etc/environment`.
+
 ## [0.1.0-14] - 2026-12-18
 
 The i3 edition now uses the Berserker shell, and most defaults are shipped

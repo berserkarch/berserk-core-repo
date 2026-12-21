@@ -1,3 +1,6 @@
+# Berserk Arch GTK 2 defaults for the dwm, i3 and Hyprland editions,
+# installed by berserk-config-wm-common and replaced on upgrade. GTK 2 reads
+# ~/.gtkrc-2.0 after this file, so a setting there wins (nwg-look writes it).
 gtk-theme-name="BerserkDark-blue"
 gtk-icon-theme-name="Flat-Remix-Blue-Dark"
 gtk-font-name="Cantarell 10"

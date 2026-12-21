@@ -1,9 +1,0 @@
-[org/gnome/desktop/interface]
-gtk-theme='BerserkDark-blue'
-icon-theme='Flat-Remix-Blue-Dark'
-cursor-theme='Sunity-cursors'
-cursor-size=20
-font-name='Cantarell 10'
-document-font-name='Cantarell 10'
-monospace-font-name='JetBrainsMono Nerd Font 10'
-color-scheme='prefer-dark'

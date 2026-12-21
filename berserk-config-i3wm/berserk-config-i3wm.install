@@ -1,5 +1,4 @@
 post_install() {
-  dconf update
   systemctl enable --now upower
 }
 

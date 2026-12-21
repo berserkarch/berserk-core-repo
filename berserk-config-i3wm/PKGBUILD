@@ -2,12 +2,12 @@
 
 pkgname=berserk-config-i3wm
 pkgver=0.1.0
-pkgrel=16
+pkgrel=17
 pkgdesc="Default i3 configuration for Berserk Arch, with the Berserker shell"
 arch=('any')
 url="https://github.com/thehackersbrain/berserk-config-i3wm"
 license=('GPL3')
-depends=('i3-wm' 'sddm' 'xclip' 'xdotool' 'qt5ct' 'qt6ct' 'xdg-desktop-portal-gtk' 'xsettingsd' 'picom' 'polkit-kde-agent' 'upower' 'berserker-x11>=0.2.3-2' 'i3lock-color' 'libinput-gestures')
+depends=('i3-wm' 'sddm' 'xclip' 'xdotool' 'berserk-config-wm-common' 'picom' 'polkit-kde-agent' 'upower' 'berserker-x11>=0.2.3-2' 'i3lock-color' 'libinput-gestures')
 
 source=()
 sha256sums=()
@@ -23,17 +23,8 @@ package() {
   install -d "${pkgdir}/${berserkconfig}/configs"
   cp -r "${startdir}/global/i3" "${pkgdir}/${berserkconfig}/configs/"
   cp -r "${startdir}/user/i3" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/user/qt5ct" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/user/qt6ct" "${pkgdir}/etc/skel/.config/"
-  # GTK defaults: GTK reads $XDG_CONFIG_DIRS (/etc/xdg) under the user's
-  # own settings.ini, key by key
-  install -Dm644 "${startdir}/global/gtk-3.0/settings.ini" "${pkgdir}/etc/xdg/gtk-3.0/settings.ini"
-  install -Dm644 "${startdir}/global/gtk-4.0/settings.ini" "${pkgdir}/etc/xdg/gtk-4.0/settings.ini"
-  # xsettingsd defaults: used while the user has no xsettingsd.conf of their own
-  install -Dm644 "${startdir}/global/xsettingsd/xsettingsd.conf" "${pkgdir}/etc/xdg/xsettingsd/xsettingsd.conf"
-  cp -r "${startdir}/user/nwg-look" "${pkgdir}/etc/skel/.config/"
-  cp -r "${startdir}/user/dconf" "${pkgdir}/etc/"
-  install -Dm644 "${startdir}/user/gtkrc-2.0" "${pkgdir}/etc/skel/.gtkrc-2.0"
+  # GTK, Qt, xsettingsd and dconf theming comes from berserk-config-wm-common.
+
   # picom defaults, updated with the package; ~/.config/picom.conf includes them
   install -Dm644 "${startdir}/global/picom/picom.conf" "${pkgdir}/${berserkconfig}/configs/picom/picom.conf"
   install -Dm644 "${startdir}/user/picom.conf" "${pkgdir}/etc/skel/.config/picom.conf"

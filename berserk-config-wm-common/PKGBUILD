@@ -1,0 +1,46 @@
+# Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
+
+pkgname=berserk-config-wm-common
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Shared GTK, Qt and dconf theming for the Berserk Arch window-manager editions (dwm, i3, Hyprland)"
+arch=('any')
+url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src"
+license=('GPL3')
+depends=('dconf' 'xsettingsd' 'qt5ct' 'qt6ct' 'xdg-desktop-portal-gtk')
+# Releases before these shipped the same files themselves.
+conflicts=('berserk-config-dwm<0.2.0-2' 'berserk-config-i3wm<0.1.0-17'
+  'berserk-config-hyprland<0.3.1-5')
+
+source=()
+sha256sums=()
+
+# KDE, GNOME and XFCE have their own settings tools and are left out on
+# purpose: a system dconf db with a GTK theme would override theirs.
+#
+# No install script: dconf's own pacman hook runs `dconf update` whenever
+# /etc/dconf/db/*.d changes, on install, upgrade and removal.
+#
+# The /etc files are vendor defaults, replaced on upgrade (no backup=), and
+# each is read under the user's own settings; see the header of each file.
+package() {
+  local src="$startdir"
+
+  # GTK 3/4 and xsettingsd: read from $XDG_CONFIG_DIRS
+  install -Dm644 "$src/xdg/gtk-3.0/settings.ini" "$pkgdir/etc/xdg/gtk-3.0/settings.ini"
+  install -Dm644 "$src/xdg/gtk-4.0/settings.ini" "$pkgdir/etc/xdg/gtk-4.0/settings.ini"
+  install -Dm644 "$src/xdg/xsettingsd/xsettingsd.conf" "$pkgdir/etc/xdg/xsettingsd/xsettingsd.conf"
+
+  # GTK 2: its system rc file, read before ~/.gtkrc-2.0
+  install -Dm644 "$src/gtk-2.0/gtkrc" "$pkgdir/etc/gtk-2.0/gtkrc"
+
+  # dconf system db (GTK on Wayland, portals, GNOME apps)
+  install -Dm644 "$src/dconf/profile/user" "$pkgdir/etc/dconf/profile/user"
+  install -Dm644 "$src/dconf/db/local.d/00-berserkarch" "$pkgdir/etc/dconf/db/local.d/00-berserkarch"
+
+  # qt5ct/qt6ct have no live system default: with no file of their own they
+  # copy /etc/xdg/qt*ct once into the home (and that path belongs to
+  # berserk-user-config). So these stay a skel copy that only new users get.
+  install -Dm644 "$src/skel/qt5ct/qt5ct.conf" "$pkgdir/etc/skel/.config/qt5ct/qt5ct.conf"
+  install -Dm644 "$src/skel/qt6ct/qt6ct.conf" "$pkgdir/etc/skel/.config/qt6ct/qt6ct.conf"
+}

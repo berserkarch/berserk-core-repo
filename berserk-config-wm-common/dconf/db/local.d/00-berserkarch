@@ -1,3 +1,7 @@
+# Berserk Arch system dconf defaults for the dwm, i3 and Hyprland editions,
+# installed by berserk-config-wm-common and replaced on upgrade. dconf's
+# pacman hook runs `dconf update`. A user's own setting (gsettings, nwg-look,
+# Berserker's theme) wins key by key.
 [org/gnome/desktop/interface]
 gtk-theme='BerserkDark-blue'
 icon-theme='Flat-Remix-Blue-Dark'

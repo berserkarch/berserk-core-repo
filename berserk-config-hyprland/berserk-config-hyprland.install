@@ -61,7 +61,6 @@ _reload_hyprland() {
 
 _system_setup() {
   mv /etc/environment.new /etc/environment
-  dconf update
 }
 
 post_install() {

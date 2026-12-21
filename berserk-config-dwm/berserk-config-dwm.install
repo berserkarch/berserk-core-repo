@@ -1,7 +1,6 @@
 # berserk-config-dwm.install
 
 post_install() {
-  dconf update
   cat <<'MSG'
 ==> dwm is /usr/bin/bdwm. To build your own (keybinds, colours, patches),
     see the comment at the top of /usr/share/berserkarch/scripts/launch-dwm.
@@ -9,8 +8,6 @@ MSG
 }
 
 post_upgrade() {
-  dconf update
-
   # 0.1.x compiled dwm in place, as root, at every install and upgrade: into
   # /usr/local/bin/bdwm, leaving its build files in /usr/share/berserkarch/dwm.
   # dwm now ships built in the package, so those go.
