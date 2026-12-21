@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 14:26:24
+**Generated:** 2026-12-21 14:43:11
 
 ## December 2026
 
@@ -27,6 +27,8 @@
 
 ### 📦 Dependencies
 
+- **Updated falconia to 0.2.4** ([4e5ab72](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/4e5ab72ebffaf108b91b0fcaed2875caf8249dff)) - *Gaurav Raj* `2026-12-21 14:43` *(1 files, +2/-2)*
+- **Updated changelog** ([8504fc5](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8504fc518fcd3b9515019fcc1330e3a8062fde82)) - *Gaurav Raj* `2026-12-21 14:26` *(1 files, +3/-1)*
 - **Updated changelog** ([ad95de8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ad95de813c5837aff83efd1901e4c2b30e929921)) - *Gaurav Raj* `2026-12-21 13:52` *(1 files, +3/-1)*
 - **Updated changelog** ([65654e7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/65654e782d64a514ef914fbfa56727ea85ba0048)) - *Gaurav Raj* `2026-12-21 13:31` *(1 files, +3/-1)*
 - **Updated changelog** ([837815f](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/837815f18b65777c08b60aa7cb2bdb638fd961e3)) - *Gaurav Raj* `2026-12-21 12:47` *(1 files, +4/-1)*
@@ -45,6 +47,9 @@
 
 ### 🔧 Other Changes
 
+- **Berserk-config-hyprland 0.3.1-3: drop the openbox conflict and unused xclip, xdotool** ([8e2d926](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8e2d926ebbf5371abb3c30a217f79a93c747f89c)) - *Gaurav Raj* `2026-12-21 14:40` *(1 files, +3/-3)*
+- **Berserk-grub-theme 0.1.0-9: theme in the grub.d drop-in, grub.cfg from an alpm hook** ([d7771ce](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/d7771ce1419616368d23220800cb4d9232366155)) - *Gaurav Raj* `2026-12-21 14:40` *(3 files, +28/-6)*
+- **Berserk-config-kde 0.1.0-4: defaults in /etc/xdg only, no copy in skel** ([f9ce93c](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f9ce93c3ba19d08ff7585a88d481062a19c84bff)) - *Gaurav Raj* `2026-12-21 14:40` *(2 files, +5/-41)*
 - **I3wm 0.1.0-15, xfce 0.6.0-2, hyprland 0.3.1-2: depend on their berserker half** ([a2c2e12](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a2c2e120fe342675bd6b38ad0dd1121af4f92a0d)) - *Gaurav Raj* `2026-12-21 14:25` *(3 files, +6/-6)*
 - **Berserk-mirrorlist 0.2.0: Cloudflare R2 mirror first** ([c929ba5](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c929ba58bffce370e028cee6dfe8345ab69e29b4)) - *Gaurav Raj* `2026-12-21 13:30` *(2 files, +6/-4)*
 - **Berserk-rofi 0.2.0: themes read in place, dwm logout** ([cd1e0d7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/cd1e0d753a3bd4a93b4b65d300a1b228084c9054)) - *Gaurav Raj* `2026-12-21 12:43` *(11 files, +115/-27)*
