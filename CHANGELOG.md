@@ -2,12 +2,13 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 18:33:36
+**Generated:** 2026-12-21 19:05:11
 
 ## December 2026
 
 ### 🚀 Major Changes
 
+- **Berserk-user-config 0.2.0-1; sunity-cursor 0.1.3-6; hyprland 0.3.2-2** ([50604f3](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/50604f3274db3609f36e6237892eab745c98f5b4)) - *Gaurav Raj* `2026-12-21 19:05` *(30 files, +3018/-169)*
 - **Berserk-config-wm-common 0.1.0-1; dwm 0.2.0-2, i3wm 0.1.0-17, hyprland 0.3.1-5** ([a48887a](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a48887aba2d774bf9c250d838ae17d21e09fe5d3)) - *Gaurav Raj* `2026-12-21 18:16` *(39 files, +158/-366)*
 - **Rofi is dwm-only; drop berserkarch-omz** ([51ff562](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/51ff56221e05cab866679f73eb9eef9c30e99930)) - *Gaurav Raj* `2026-12-21 14:59` *(11 files, +9/-514)*
 - **Updated changelog** ([3386fcf](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/3386fcfc5ffc14688c04f8d64cc0c9815519e7be)) - *Gaurav Raj* `2026-12-21 12:29` *(1 files, +328/-324)*
@@ -33,6 +34,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([a146f6e](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a146f6e8e13fa7a64f227cacf79397d6eebbe7e8)) - *Gaurav Raj* `2026-12-21 18:33` *(1 files, +3/-1)*
 - **Updated changelog** ([160dfca](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/160dfca217c0b6fe444fa4adfbc4d0e097da2b9c)) - *Gaurav Raj* `2026-12-21 18:17` *(1 files, +3/-1)*
 - **Updated changelog** ([2db4cb1](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/2db4cb1fcffbae09a8b1878d9095732016e02a24)) - *Gaurav Raj* `2026-12-21 17:37` *(1 files, +6/-1)*
 - **Updated changelog** ([e5c16ed](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/e5c16ed885d4d8bf60d772310d611f687bce1e2a)) - *Gaurav Raj* `2026-12-21 15:02` *(1 files, +4/-1)*
