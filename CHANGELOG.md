@@ -2,12 +2,13 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 12:25:10
+**Generated:** 2026-12-21 12:46:53
 
 ## December 2026
 
 ### 🚀 Major Changes
 
+- **Updated changelog** ([3386fcf](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/3386fcfc5ffc14688c04f8d64cc0c9815519e7be)) - *Gaurav Raj* `2026-12-21 12:29` *(1 files, +328/-324)*
 - **Berserk-config-xfce 0.6.0: Berserker as the desktop shell, OTA defaults** ([9c9b2b7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/9c9b2b70559fc93a10dc0a3725b836d073b6d93d)) - *Gaurav Raj* `2026-12-21 10:59` *(10 files, +554/-121)*
 - **Berserk-config-hyprland 0.3.0: Berserker as the desktop shell** ([58fec10](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/58fec105d9b9778a7771d73e3b85a1ef707fe29b)) - *Gaurav Raj* `2026-12-19 18:19` *(9 files, +66/-782)*
 - **Removed openbox, calamares and installer scripts** ([6f94f0d](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/6f94f0d57ec7319de6422c7dfbd6af6ecbe6c04c)) - *Gaurav Raj* `2026-12-18 17:28` *(149 files, +0/-12129)*
@@ -40,6 +41,8 @@
 
 ### 🔧 Other Changes
 
+- **Berserk-rofi 0.2.0: themes read in place, dwm logout** ([cd1e0d7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/cd1e0d753a3bd4a93b4b65d300a1b228084c9054)) - *Gaurav Raj* `2026-12-21 12:43` *(11 files, +115/-27)*
+- **Berserk-config-dwm 0.2.0: ship dwm built, defaults read in place** ([8032550](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8032550a21d08086a503f6dfff15c43f943005a5)) - *Gaurav Raj* `2026-12-21 12:43` *(9 files, +214/-52)*
 - **Berserk-config-hyprland 0.3.1: start Berserker with software GL on vmwgfx** ([18024a8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/18024a808ebb20e3fccb1f8d60a48b34a597e2b6)) - *Gaurav Raj* `2026-12-20 19:11` *(2 files, +4/-3)*
 - **Removed berserk-welcome** ([d41735f](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/d41735fadd5eb8ffd8a74d65098e915b01d037d5)) - *Gaurav Raj* `2026-12-18 17:37` *(4 files, +0/-37)*
 
