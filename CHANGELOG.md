@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 15:02:03
+**Generated:** 2026-12-21 17:37:20
 
 ## December 2026
 
@@ -21,6 +21,10 @@
 
 - **Fixed stale info and add profiles** ([7ebb915](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/7ebb91543cd0d446c53363609a7d5e43780a763f)) - *Gaurav Raj* `2026-12-20 15:42` *(1 files, +3/-3)*
 
+### ♻️ Refactoring
+
+- **Drop berserk-sddm; berserk-sddm-theme 0.1.0-3 cleanup** ([d88f705](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/d88f705e6e3a7b38bb708be2e3e64cb9534deb44)) - *Gaurav Raj* `2026-12-21 17:35` *(7 files, +11/-55)*
+
 ### 📖 Documentation
 
 - **Berserk-hooks 0.1.6: working os-release URLs; README: R2 mirror** ([b158cf5](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b158cf598bcd0d65204b09ea9ee03cfa834ea074)) - *Gaurav Raj* `2026-12-21 13:46` *(3 files, +31/-17)*
@@ -28,6 +32,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([e5c16ed](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/e5c16ed885d4d8bf60d772310d611f687bce1e2a)) - *Gaurav Raj* `2026-12-21 15:02` *(1 files, +4/-1)*
 - **Updated falconia to 0.2.5** ([0d2a4fe](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/0d2a4fe8ad94164204163ccccf97beb7abd6c515)) - *Gaurav Raj* `2026-12-21 15:02` *(1 files, +2/-2)*
 - **Updated changelog** ([cadf1ee](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/cadf1eeb25d0a2a98490ce76ad96375610aaea42)) - *Gaurav Raj* `2026-12-21 14:43` *(1 files, +6/-1)*
 - **Updated falconia to 0.2.4** ([4e5ab72](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/4e5ab72ebffaf108b91b0fcaed2875caf8249dff)) - *Gaurav Raj* `2026-12-21 14:43` *(1 files, +2/-2)*
