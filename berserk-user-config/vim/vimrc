@@ -55,7 +55,9 @@ if (has("autocmd") && !has("gui_running"))
     autocmd ColorScheme * call onedark#set_highlight("Normal", { "fg": s:white }) " `bg` will not be styled since there is no `bg` setting
   augroup END
 endif
-colorscheme onedark
+" silent!: on the first launch onedark isn't installed yet (vim-plug fetches it
+" at VimEnter)
+silent! colorscheme onedark
 
 " window navigation
 nnoremap <leader>w <C-w>

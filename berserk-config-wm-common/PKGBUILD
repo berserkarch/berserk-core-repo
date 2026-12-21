@@ -1,7 +1,7 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk-config-wm-common
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Shared GTK, Qt and dconf theming for the Berserk Arch window-manager editions (dwm, i3, Hyprland)"
 arch=('any')

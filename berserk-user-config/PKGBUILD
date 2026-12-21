@@ -1,7 +1,7 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk-user-config
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Berserk Arch's per-user defaults for every edition: zsh, tmux, vim, LazyVim, kitty, Firefox, Qt, fonts"
 arch=('any')
@@ -60,6 +60,10 @@ package() {
   # config of their own (next to neovim's own sysinit.vim there)
   install -d "$pkgdir/etc/xdg/nvim"
   cp -r "$srcdir"/lazyvim/* "$pkgdir/etc/xdg/nvim/"
+  # lazy.nvim resets the runtimepath to the user's config dir, which drops
+  # /etc/xdg/nvim, so specs in its lua/plugins would be ignored: keep it
+  sed -i 's|^    rtp = {$|&\n      paths = { "/etc/xdg/nvim" },|' "$pkgdir/etc/xdg/nvim/lua/config/lazy.lua"
+  grep -q 'paths = { "/etc/xdg/nvim" }' "$pkgdir/etc/xdg/nvim/lua/config/lazy.lua"
 
   # kitty: used while the user has no ~/.config/kitty/kitty.conf
   install -Dm644 -t "$pkgdir/etc/xdg/kitty" "$src"/kitty/*.conf
