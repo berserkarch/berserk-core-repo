@@ -2,12 +2,13 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 14:43:11
+**Generated:** 2026-12-21 15:02:03
 
 ## December 2026
 
 ### 🚀 Major Changes
 
+- **Rofi is dwm-only; drop berserkarch-omz** ([51ff562](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/51ff56221e05cab866679f73eb9eef9c30e99930)) - *Gaurav Raj* `2026-12-21 14:59` *(11 files, +9/-514)*
 - **Updated changelog** ([3386fcf](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/3386fcfc5ffc14688c04f8d64cc0c9815519e7be)) - *Gaurav Raj* `2026-12-21 12:29` *(1 files, +328/-324)*
 - **Berserk-config-xfce 0.6.0: Berserker as the desktop shell, OTA defaults** ([9c9b2b7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/9c9b2b70559fc93a10dc0a3725b836d073b6d93d)) - *Gaurav Raj* `2026-12-21 10:59` *(10 files, +554/-121)*
 - **Berserk-config-hyprland 0.3.0: Berserker as the desktop shell** ([58fec10](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/58fec105d9b9778a7771d73e3b85a1ef707fe29b)) - *Gaurav Raj* `2026-12-19 18:19` *(9 files, +66/-782)*
@@ -27,6 +28,8 @@
 
 ### 📦 Dependencies
 
+- **Updated falconia to 0.2.5** ([0d2a4fe](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/0d2a4fe8ad94164204163ccccf97beb7abd6c515)) - *Gaurav Raj* `2026-12-21 15:02` *(1 files, +2/-2)*
+- **Updated changelog** ([cadf1ee](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/cadf1eeb25d0a2a98490ce76ad96375610aaea42)) - *Gaurav Raj* `2026-12-21 14:43` *(1 files, +6/-1)*
 - **Updated falconia to 0.2.4** ([4e5ab72](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/4e5ab72ebffaf108b91b0fcaed2875caf8249dff)) - *Gaurav Raj* `2026-12-21 14:43` *(1 files, +2/-2)*
 - **Updated changelog** ([8504fc5](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8504fc518fcd3b9515019fcc1330e3a8062fde82)) - *Gaurav Raj* `2026-12-21 14:26` *(1 files, +3/-1)*
 - **Updated changelog** ([ad95de8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ad95de813c5837aff83efd1901e4c2b30e929921)) - *Gaurav Raj* `2026-12-21 13:52` *(1 files, +3/-1)*
