@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-21 20:21:34
+**Generated:** 2026-12-21 20:49:48
 
 ## December 2026
 
@@ -34,6 +34,8 @@
 
 ### 📦 Dependencies
 
+- **Updated falconia to 0.2.8** ([aeca309](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/aeca309dc2b221d7a39d91e9c22b089a432b6cff)) - *Gaurav Raj* `2026-12-21 20:49` *(1 files, +2/-2)*
+- **Updated changelog** ([08c57c0](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/08c57c0cbdc110aec5aeb754503c0ebf6968161d)) - *Gaurav Raj* `2026-12-21 20:21` *(1 files, +4/-1)*
 - **Updated falconia to 0.2.7** ([3c3e066](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/3c3e0666c498479f842d95d8a448443dc3849601)) - *Gaurav Raj* `2026-12-21 20:21` *(1 files, +2/-2)*
 - **Updated changelog** ([ab00920](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ab009207e8f955f99647769c5d5daf0f748c4007)) - *Gaurav Raj* `2026-12-21 19:12` *(1 files, +3/-1)*
 - **Updated falconia to 0.2.6** ([90f811b](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/90f811b765021a0f9e52b56248150fdeebb9851d)) - *Gaurav Raj* `2026-12-21 19:12` *(1 files, +2/-2)*
