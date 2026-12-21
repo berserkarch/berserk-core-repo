@@ -2,20 +2,23 @@
 
 pkgname=berserk-grub-theme
 pkgver=0.1.0
-pkgrel=8
+pkgrel=9
 pkgdesc="Default grub2 bootloader theme for Berserk Arch"
 arch=('any')
-url="https://github.com/thehackersbrain/vigarch-core-repo/"
+url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/tree/main/berserk-grub-theme"
 license=('GPL3')
-depends=('grub' 'update-grub')
-options=(!strip !emptydirs)
-install='theme.install'
+depends=('grub')
+options=(!strip !emptydirs !debug)
 
 prepare() {
-  cp -af ../files/. "$srcdir"
+  cp -af "$startdir/files/." "$srcdir"
 }
 
 package() {
   (find berserk -type f -exec install -Dm 644 "{}" "$pkgdir/usr/share/grub/themes/{}" \;)
+  # GRUB_THEME is set in the drop-in (Arch's grub reads /etc/default/grub.d/*.cfg
+  # after /etc/default/grub, so a theme set there still wins); the hook
+  # regenerates grub.cfg when either changes.
   install -Dm644 "$startdir/files/berserkarch.cfg" "$pkgdir/etc/default/grub.d/berserkarch.cfg"
+  install -Dm644 "$startdir/files/90-berserk-grub-theme.hook" "$pkgdir/usr/share/libalpm/hooks/90-berserk-grub-theme.hook"
 }

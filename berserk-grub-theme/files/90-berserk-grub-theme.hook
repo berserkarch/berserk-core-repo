@@ -1,0 +1,16 @@
+# Regenerate grub.cfg when the Berserk Arch grub theme or its defaults
+# (/etc/default/grub.d/berserkarch.cfg) change, so updates reach installed
+# systems. Skipped when there's no grub.cfg yet (a fresh install: the
+# installer generates it).
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/grub/themes/berserk/*
+Target = etc/default/grub.d/berserkarch.cfg
+
+[Action]
+Description = Regenerating grub.cfg for the Berserk Arch grub theme...
+When = PostTransaction
+Depends = grub
+Exec = /bin/sh -c '[ -f /boot/grub/grub.cfg ] || exit 0; grub-mkconfig -o /boot/grub/grub.cfg >/dev/null 2>&1 || echo "grub-mkconfig failed: run sudo grub-mkconfig -o /boot/grub/grub.cfg to see why"'
