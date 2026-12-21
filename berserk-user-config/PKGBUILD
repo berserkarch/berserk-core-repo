@@ -1,7 +1,7 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk-user-config
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Berserk Arch's per-user defaults for every edition: zsh, tmux, vim, LazyVim, kitty, Firefox, Qt, fonts"
 arch=('any')
@@ -10,7 +10,7 @@ license=('GPL3')
 depends=(
   # zsh (oh-my-zsh, plugins; `ls` is eza)
   'zsh' 'oh-my-zsh-git' 'zsh-syntax-highlighting' 'zsh-autosuggestions' 'eza'
-  # tmux and tpm (tpm fetches plugins with git)
+  # tmux (tpm and its plugins are cloned from GitHub on first start)
   'tmux>=1.9' 'bash' 'git'
   # LazyVim
   'neovim' 'fzf' 'ripgrep' 'fd'
@@ -25,11 +25,8 @@ replaces=('berserk-omz' 'berserk-tpm-tmux' 'berserk-lazyvim' 'berserk-firefox-de
 # root's ~/.vimrc is a stub this package owns; keep root's own edits
 backup=('root/.vimrc')
 
-_tpm_tag=v3.1.0
-source=("tpm::git+https://github.com/tmux-plugins/tpm.git#tag=${_tpm_tag}"
-  "lazyvim::git+https://github.com/LazyVim/starter.git")
-sha256sums=('8eb7d0f0477d4e5046778931fdae3d3b2ad74c3bc7cea114e228560a3200672a'
-  'SKIP')
+source=("lazyvim::git+https://github.com/LazyVim/starter.git")
+sha256sums=('SKIP')
 
 install="$pkgname.install"
 
@@ -48,12 +45,11 @@ package() {
   install -Dm644 "$src/zsh/berserkarch.zsh-theme" "$pkgdir/usr/share/oh-my-zsh/themes/berserkarch.zsh-theme"
   install -Dm644 "$src/skel/zshrc" "$pkgdir/etc/skel/.zshrc"
 
-  # tmux: defaults in /usr/share, sourced by the skel ~/.tmux.conf; tpm runs
-  # from /usr/share and installs plugins into ~/.tmux/plugins
+  # tmux: defaults in /usr/share, sourced by the skel ~/.tmux.conf. They clone
+  # tpm into ~/.tmux/plugins on first start; it then updates itself with the
+  # plugins (prefix + U), so no tpm is packaged here
   install -Dm644 "$src/tmux/tmux.conf" "$share/tmux/tmux.conf"
   install -Dm644 "$src/skel/tmux.conf" "$pkgdir/etc/skel/.tmux.conf"
-  install -d "$pkgdir/usr/share/tmux-plugin-manager"
-  cp -r "$srcdir"/tpm/* "$pkgdir/usr/share/tmux-plugin-manager/"
 
   # vim: defaults in /usr/share, sourced by ~/.vimrc (new users and root)
   install -Dm644 "$src/vim/vimrc" "$share/vim/vimrc"
