@@ -1,20 +1,24 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <me@thehackersbrain.xyz>
 
 pkgname=berserk-mirrorlist
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="Berserk Arch mirrorlist"
+pkgdesc="Berserk Arch mirrorlist and pacman repositories"
 arch=('any')
 url=https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/tree/main/$pkgname
 
 license=('GPL3')
 options=(!strip !emptydirs)
-backup=("etc/pacman.d/$pkgname") # keeps the possibly ranked mirrorlist
+backup=("etc/pacman.d/$pkgname" # keeps the possibly ranked mirrorlist
+  "etc/pacman.d/berserkarch.conf")
 
-source=('berserk-mirrorlist')
+source=('berserk-mirrorlist'
+  'berserkarch.conf')
 
-sha512sums=('82bb165228dae2b694f95897695bab1f5fb36150b1d8acf1aaddab77178bc460bafa58f8c03de38e9f562a9a3f515927a2bdbd0a14da353642343cbc040d4e4c')
+sha512sums=('82bb165228dae2b694f95897695bab1f5fb36150b1d8acf1aaddab77178bc460bafa58f8c03de38e9f562a9a3f515927a2bdbd0a14da353642343cbc040d4e4c'
+  'e95388eef65e6e6c4cd0e957c5def5c819a3083e4ec5f5335b47193e15fce10a895e3ad73b2f4417d10c79ac82ffcb995b2002e9eb1431b08110c9ead1ec8ac8')
 
 package() {
   install -Dm644 "$srcdir/$pkgname" "$pkgdir/etc/pacman.d/$pkgname"
+  install -Dm644 "$srcdir/berserkarch.conf" "$pkgdir/etc/pacman.d/berserkarch.conf"
 }
