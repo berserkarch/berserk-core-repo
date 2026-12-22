@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-22 18:27:20
+**Generated:** 2026-12-22 18:56:31
 
 ## December 2026
 
@@ -39,6 +39,8 @@
 
 ### 📦 Dependencies
 
+- **Berserk 0.3.0-1: Arch only, self-update leaves packaged binaries to pacman** ([81ca91d](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/81ca91d129c77a61e9acbb0887f541d9d5d546f5)) - *Gaurav Raj* `2026-12-22 18:56` *(1 files, +2/-2)*
+- **Updated changelog** ([03392a8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/03392a86fd7c445d943623045ded7a8cfc6e746e)) - *Gaurav Raj* `2026-12-22 18:27` *(1 files, +3/-1)*
 - **Updated changelog** ([f72dcfb](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f72dcfb079050434d3998f31b8fe08a52e8eed06)) - *Gaurav Raj* `2026-12-22 15:07` *(1 files, +3/-1)*
 - **Updated changelog** ([5754ba8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/5754ba87c4d122d5dc1ae2b542d210f118d9b13b)) - *Gaurav Raj* `2026-12-22 01:08` *(1 files, +6/-1)*
 - **Updated changelog** ([f6a9f20](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f6a9f203cb0081119c0e08a4fa7447b8416e535e)) - *Gaurav Raj* `2026-12-21 23:19` *(1 files, +3/-1)*
