@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-22 15:07:00
+**Generated:** 2026-12-22 18:27:20
 
 ## December 2026
 
@@ -39,6 +39,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([f72dcfb](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f72dcfb079050434d3998f31b8fe08a52e8eed06)) - *Gaurav Raj* `2026-12-22 15:07` *(1 files, +3/-1)*
 - **Updated changelog** ([5754ba8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/5754ba87c4d122d5dc1ae2b542d210f118d9b13b)) - *Gaurav Raj* `2026-12-22 01:08` *(1 files, +6/-1)*
 - **Updated changelog** ([f6a9f20](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f6a9f203cb0081119c0e08a4fa7447b8416e535e)) - *Gaurav Raj* `2026-12-21 23:19` *(1 files, +3/-1)*
 - **Updated changelog** ([8ce29ab](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8ce29ab2b83e407ad9633f2b3ecb3a11e72ea0e6)) - *Gaurav Raj* `2026-12-21 20:49` *(1 files, +3/-1)*
@@ -74,6 +75,7 @@
 
 ### 🔧 Other Changes
 
+- **Berserk-mirrorlist 0.3.0-1: repos in /etc/pacman.d/berserkarch.conf** ([b25f6b6](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b25f6b617691906620d874ded5a0506efb46a970)) - *Gaurav Raj* `2026-12-22 18:27` *(2 files, +37/-5)*
 - **Berserk-user-config 0.2.1-1: tpm cloned from upstream, not packaged** ([f2a94ce](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f2a94ce251ffe151c2c3ebabb5d531c64cd5f1f7)) - *Gaurav Raj* `2026-12-21 23:19` *(2 files, +20/-20)*
 - **Berserk 0.2.7-1: berserk fix, replaces berserk-btweak, binary in /usr/bin** ([6882627](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/6882627979c374902da15a05887615c1980e6b65)) - *Gaurav Raj* `2026-12-21 20:18` *(1 files, +8/-6)*
 - **Session env via /etc/profile.d; /etc/environment back to pam** ([a0466fe](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a0466fecca766575647f10b376679789feeca9d8)) - *Gaurav Raj* `2026-12-21 18:33` *(11 files, +127/-36)*
