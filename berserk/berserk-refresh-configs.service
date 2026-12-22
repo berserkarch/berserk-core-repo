@@ -1,0 +1,13 @@
+# Runs at login as the user. qt5ct and qt6ct have no live system default, so
+# this updates a home's copy when a package brings a new one. Files the user
+# has edited are never touched.
+[Unit]
+Description=Update unedited copies of Berserk Arch config defaults
+ConditionUser=!@system
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/berserk refresh-configs
+
+[Install]
+WantedBy=default.target

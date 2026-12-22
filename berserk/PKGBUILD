@@ -7,7 +7,8 @@ pkgdesc='Offensive security tools and container manager for BerserkArch'
 arch=('any')
 url='https://github.com/thehackersbrain/berserk'
 license=(GPLv3)
-depends=(rust cargo nodejs npm ruby git python-pipx go pkgconf openssl base-devel cmake make curl wget jq)
+depends=(rust cargo nodejs npm ruby git python-pipx go pkgconf openssl base-devel cmake make curl wget jq
+  paru) # builds the AUR packages berserk installs and updates
 # btweak's last commands (`fix --gpg`, `fix --db-lck`) are `berserk fix`
 replaces=('berserk-btweak')
 conflicts=('berserk-btweak')
@@ -22,4 +23,11 @@ package() {
   cd "$srcdir"
 
   install -Dm755 ${pkgname}-linux-amd64 "$pkgdir/usr/bin/berserk"
+
+  # Enabled for every user by the package, so existing systems get it too.
+  # `systemctl --user mask berserk-refresh-configs` turns it off.
+  local units="$pkgdir/usr/lib/systemd/user"
+  install -Dm644 "$startdir/berserk-refresh-configs.service" "$units/berserk-refresh-configs.service"
+  install -d "$units/default.target.wants"
+  ln -s ../berserk-refresh-configs.service "$units/default.target.wants/"
 }
