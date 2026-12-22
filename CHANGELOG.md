@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-22 20:27:33
+**Generated:** 2026-12-22 20:43:51
 
 ## December 2026
 
@@ -39,6 +39,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([2cdcea6](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/2cdcea62832a4e426ca920fbfd9f76b79db2a1ab)) - *Gaurav Raj* `2026-12-22 20:27` *(1 files, +4/-1)*
 - **Updated berserk to 0.4.0** ([55d4c13](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/55d4c13c19986cd6e6eb6e1df6df25a5d3015017)) - *Gaurav Raj* `2026-12-22 20:27` *(1 files, +2/-2)*
 - **Updated changelog** ([0048b89](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/0048b89a25e5fee1201c96fa141dedd23775062b)) - *Gaurav Raj* `2026-12-22 20:05` *(1 files, +3/-1)*
 - **Updated falconia to 0.3.0** ([9af9694](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/9af96943e847b710910ede85b456b11ef7a52c23)) - *Gaurav Raj* `2026-12-22 20:05` *(1 files, +2/-2)*
@@ -81,6 +82,7 @@
 
 ### 🔧 Other Changes
 
+- **Hyprland 0.4.0, user-config 0.2.2-3: drop pre-baseline migrations** ([11f2550](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/11f25503ca73de67d1fc7af004696267da26e1a1)) - *Gaurav Raj* `2026-12-22 20:43` *(6 files, +20/-232)*
 - **Berserk: depend on paru, refresh qt5ct/qt6ct configs at login** ([97bfd98](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/97bfd9804cf17ae80122b2ebe4f76b5c12fb7ac4)) - *Gaurav Raj* `2026-12-22 20:27` *(2 files, +22/-1)*
 - **Berserk-mirrorlist 0.3.0-1: repos in /etc/pacman.d/berserkarch.conf** ([b25f6b6](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b25f6b617691906620d874ded5a0506efb46a970)) - *Gaurav Raj* `2026-12-22 18:27` *(2 files, +37/-5)*
 - **Berserk-user-config 0.2.1-1: tpm cloned from upstream, not packaged** ([f2a94ce](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f2a94ce251ffe151c2c3ebabb5d531c64cd5f1f7)) - *Gaurav Raj* `2026-12-21 23:19` *(2 files, +20/-20)*
