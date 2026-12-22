@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-22 20:43:51
+**Generated:** 2026-12-22 21:13:44
 
 ## December 2026
 
@@ -29,6 +29,7 @@
 
 ### 📖 Documentation
 
+- **README: repos come set up on Berserk Arch** ([bf4b56f](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/bf4b56fe7bc6522a17f8eebd9069575db5e1999a)) - *Gaurav Raj* `2026-12-22 20:57` *(1 files, +3/-1)*
 - **Berserk-hooks 0.1.6: working os-release URLs; README: R2 mirror** ([b158cf5](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b158cf598bcd0d65204b09ea9ee03cfa834ea074)) - *Gaurav Raj* `2026-12-21 13:46` *(3 files, +31/-17)*
 - **README: fetch the package signing key, not the commit key** ([c9af1a4](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c9af1a493c4ad2a42de9b3a13a8c671c3a9b4959)) - *Gaurav Raj* `2026-12-21 11:25` *(1 files, +2/-2)*
 
@@ -39,6 +40,8 @@
 
 ### 📦 Dependencies
 
+- **Updated berserk to 0.4.1** ([2751711](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/27517116eb2297b724997cc9ad86a37c9f9383ae)) - *Gaurav Raj* `2026-12-22 21:13` *(1 files, +2/-2)*
+- **Updated changelog** ([91844b6](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/91844b60d8c26812fe2c48051f95e2b965df36d7)) - *Gaurav Raj* `2026-12-22 20:44` *(1 files, +3/-1)*
 - **Updated changelog** ([2cdcea6](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/2cdcea62832a4e426ca920fbfd9f76b79db2a1ab)) - *Gaurav Raj* `2026-12-22 20:27` *(1 files, +4/-1)*
 - **Updated berserk to 0.4.0** ([55d4c13](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/55d4c13c19986cd6e6eb6e1df6df25a5d3015017)) - *Gaurav Raj* `2026-12-22 20:27` *(1 files, +2/-2)*
 - **Updated changelog** ([0048b89](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/0048b89a25e5fee1201c96fa141dedd23775062b)) - *Gaurav Raj* `2026-12-22 20:05` *(1 files, +3/-1)*
@@ -82,6 +85,7 @@
 
 ### 🔧 Other Changes
 
+- **Berserk: new package description** ([c6c1a5a](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c6c1a5a20a22e92fbc24132750fd7ed28697d703)) - *Gaurav Raj* `2026-12-22 21:11` *(1 files, +1/-1)*
 - **Hyprland 0.4.0, user-config 0.2.2-3: drop pre-baseline migrations** ([11f2550](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/11f25503ca73de67d1fc7af004696267da26e1a1)) - *Gaurav Raj* `2026-12-22 20:43` *(6 files, +20/-232)*
 - **Berserk: depend on paru, refresh qt5ct/qt6ct configs at login** ([97bfd98](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/97bfd9804cf17ae80122b2ebe4f76b5c12fb7ac4)) - *Gaurav Raj* `2026-12-22 20:27` *(2 files, +22/-1)*
 - **Berserk-mirrorlist 0.3.0-1: repos in /etc/pacman.d/berserkarch.conf** ([b25f6b6](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b25f6b617691906620d874ded5a0506efb46a970)) - *Gaurav Raj* `2026-12-22 18:27` *(2 files, +37/-5)*
