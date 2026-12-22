@@ -2,7 +2,7 @@
 
 pkgname=berserk-user-config
 pkgver=0.2.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Berserk Arch's per-user defaults for every edition: zsh, tmux, vim, LazyVim, kitty, Firefox, Qt, fonts"
 arch=('any')
 url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src"
@@ -27,8 +27,6 @@ backup=('root/.vimrc')
 
 source=("lazyvim::git+https://github.com/LazyVim/starter.git")
 sha256sums=('SKIP')
-
-install="$pkgname.install"
 
 # Layout: every default is read in place, from /usr/share or /etc, so package
 # updates reach every user. Where a program can't read a system default by
