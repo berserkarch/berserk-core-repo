@@ -1,7 +1,7 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk
-pkgver=0.2.7
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Offensive security tools and container manager for BerserkArch'
 arch=('any')
@@ -16,7 +16,7 @@ source=(
   "${pkgname}-linux-amd64::https://github.com/thehackersbrain/berserk/releases/download/v${pkgver}/${pkgname}-linux-amd64"
 )
 
-sha256sums=('ea28737e5d9b3174b6cde019dd26b46312e21e709aa57c49488fef31b8f887ce')
+sha256sums=('865c1345e758ee974d77e4d350a57448feed15ac99c0709dfccdb4000e714095')
 
 package() {
   cd "$srcdir"
