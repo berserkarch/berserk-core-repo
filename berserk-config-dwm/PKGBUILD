@@ -2,7 +2,7 @@
 
 pkgname=berserk-config-dwm
 pkgver=0.2.0
-pkgrel=2
+pkgrel=3
 pkgdesc="DWM edition for BerserkArch: dwm, dwmbar and their defaults"
 arch=('x86_64')
 url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src"

@@ -72,7 +72,8 @@ command -v xbacklight >/dev/null && xbacklight -set 10 &
 export _JAVA_AWT_WM_NONREPARENTING=1
 wmname LG3D
 
-# Each one is skipped when it's already running (e.g. started by ~/.xprofile).
+# Each one is skipped when it's already running (e.g. started by ~/.xprofile),
+# except the bar (see below).
 if ! running '^picom'; then
   if [ -f "$HOME/.config/picom/picom.conf" ] || [ -f "$HOME/.config/picom.conf" ]; then
     picom &
@@ -96,7 +97,11 @@ running polkit-kde-authentication-agent-1 || /usr/lib/polkit-kde-authentication-
 
 bar="$HOME/.config/dwmbar/bar.sh"
 [ -f "$bar" ] || bar="$SHARE/dwmbar/bar.sh"
-running 'dwmbar/bar.sh' || dash "$bar" &
+# The bar is a shell loop, not an X client, so it can outlive its session, and
+# one left from an earlier login can't draw here: stop it and start a fresh one.
+pkill -u "$uid" -f '^([^ ]*/)?(da|ba|z)?sh [^ ]*dwmbar/bar\.sh'
+dash "$bar" &
+bar_pid=$!
 
 # ── dwm ──────────────────────────────────────────────────────────────────────
 # Restarting dwm (it exits 0) starts it again; quitting (non-zero) ends the
@@ -105,3 +110,5 @@ bdwm() {
   if [ -x "$HOME/.local/bin/bdwm" ]; then "$HOME/.local/bin/bdwm"; else /usr/bin/bdwm; fi
 }
 while bdwm; do :; done
+
+kill "$bar_pid" 2>/dev/null

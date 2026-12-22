@@ -36,7 +36,7 @@ hide_duplicate_count = false
 transparency = 0
 
 ### Text
-font = "JetBrains Nerd Font Medium 11"
+font = "JetBrainsMono Nerd Font Medium 11"
 line_height = 2
 markup = full
 format = "%s %n %b"
@@ -101,6 +101,6 @@ frame_color = "#1E2128"
 
 [base16_critical]
     msg_urgency = critical
-    background = "#"
-    foreground = "#a7a7a7"
+    background = "#1E2128"
+    foreground = "#FCA5A5"
 # End Flavours

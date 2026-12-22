@@ -57,50 +57,42 @@
       {
         "Title": "Portfolio",
         "URL": "https://thehackersbrain.dev",
-        "Placement": "toolbar",
-        "Favicon": "https://thehackersbrain.xyz/favicon.ico"
+        "Placement": "toolbar"
       },
       {
         "Title": "Github",
         "URL": "https://github.com/thehackersbrain",
-        "Placement": "toolbar",
-        "Favicon": "https://github.com/favicon.ico"
+        "Placement": "toolbar"
       },
       {
         "Title": "Projects",
         "URL": "https://github.com/thehackersbrain?tab=repositories",
-        "Placement": "toolbar",
-        "Favicon": "https://github.com/favicon.ico"
+        "Placement": "toolbar"
       },
       {
         "Title": "Arch Wiki",
         "URL": "https://wiki.archlinux.org/",
-        "Placement": "toolbar",
-        "Favicon": "https://wiki.archlinux.org/favicon.ico"
+        "Placement": "toolbar"
       },
       {
         "Title": "HackTricks",
         "URL": "https://book.hacktricks.wiki/en/index.html",
-        "Placement": "toolbar",
-        "Favicon": "https://book.hacktricks.wiki/en/favicon.svg"
+        "Placement": "toolbar"
       },
       {
         "Title": "CyberChef",
         "URL": "https://gchq.github.io/CyberChef/",
-        "Placement": "toolbar",
-        "Favicon": "https://gchq.github.io/CyberChef/assets/aecc661b69309290f600.ico"
+        "Placement": "toolbar"
       },
       {
         "Title": "Exploit-DB",
         "URL": "https://www.exploit-db.com/",
-        "Placement": "toolbar",
-        "Favicon": "https://www.exploit-db.com/favicon.ico"
+        "Placement": "toolbar"
       },
       {
         "Title": "Google Hacking DB",
         "URL": "https://www.exploit-db.com/google-hacking-database",
-        "Placement": "toolbar",
-        "Favicon": "https://www.exploit-db.com/favicon.ico"
+        "Placement": "toolbar"
       }
     ]
   }
