@@ -35,10 +35,12 @@ SigLevel = Required DatabaseOptional
 Include = /etc/pacman.d/berserk-mirrorlist
 ```
 
+On Berserk Arch itself this is already set up, in `/etc/pacman.d/berserkarch.conf`.
+
 Then update and install the mirrorlist package. pacman keeps your one-line file and saves the full list as a `.pacnew`, so move that into place; from then on, updates to the list arrive with `pacman -Syu`:
 
 ```bash
-sudo pacman -Sy
+sudo pacman -Syu
 sudo pacman -S --overwrite /etc/pacman.d/berserk-mirrorlist berserk-mirrorlist
 sudo mv /etc/pacman.d/berserk-mirrorlist.pacnew /etc/pacman.d/berserk-mirrorlist
 ```
