@@ -1,7 +1,7 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='The default package manager for Berserk Arch: system packages, the AUR and security tools'
 arch=('any')
@@ -17,7 +17,7 @@ source=(
   "${pkgname}-linux-amd64::https://github.com/thehackersbrain/berserk/releases/download/v${pkgver}/${pkgname}-linux-amd64"
 )
 
-sha256sums=('d4368c2be8825f9cd608492dc58bd93a6eb7d8ba3beb9b6f0c97e16082793fdd')
+sha256sums=('b86d169b13c5d3fd91ea065724a5de79133e49120b9ff915607c98332180abf2')
 
 package() {
   cd "$srcdir"
