@@ -3,7 +3,7 @@
 pkgname=berserk
 pkgver=0.4.0
 pkgrel=1
-pkgdesc='Offensive security tools and container manager for BerserkArch'
+pkgdesc='The default package manager for Berserk Arch: system packages, the AUR and security tools'
 arch=('any')
 url='https://github.com/thehackersbrain/berserk'
 license=(GPLv3)
