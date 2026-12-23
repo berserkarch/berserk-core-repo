@@ -1,7 +1,7 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <me@thehackersbrain.xyz>
 
 pkgname=berserk-mirrorlist
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Berserk Arch mirrorlist and pacman repositories"
 arch=('any')
@@ -13,12 +13,24 @@ backup=("etc/pacman.d/$pkgname" # keeps the possibly ranked mirrorlist
   "etc/pacman.d/berserkarch.conf")
 
 source=('berserk-mirrorlist'
-  'berserkarch.conf')
+  'berserkarch.conf'
+  '00-readme.conf'
+  'testing.conf')
 
 sha512sums=('82bb165228dae2b694f95897695bab1f5fb36150b1d8acf1aaddab77178bc460bafa58f8c03de38e9f562a9a3f515927a2bdbd0a14da353642343cbc040d4e4c'
-  'e95388eef65e6e6c4cd0e957c5def5c819a3083e4ec5f5335b47193e15fce10a895e3ad73b2f4417d10c79ac82ffcb995b2002e9eb1431b08110c9ead1ec8ac8')
+            '4942ddd00f31b7e92da42c65300953c6704f6033124df82d1b1f604d4d05f1d69efb30635a443609d55ba0688d3583d401578adf2099adf9deef1599267d9674'
+            '27358ba5db96f01e8bf66d8dba4dd4407e0001a2f5252abb4ae2af5e92bc4389f927ebbe94d96e0a322c617036736aa87ebb41484e5e4e70272603f125334fc4'
+            '62781804106837d54ad10e75f173a2b7a7a8060a1bc1d6c11b16ee97210077a3e9feaec252cb0636183246b2c957f0442e5c97923b7b90711237887277b1615b')
 
 package() {
   install -Dm644 "$srcdir/$pkgname" "$pkgdir/etc/pacman.d/$pkgname"
   install -Dm644 "$srcdir/berserkarch.conf" "$pkgdir/etc/pacman.d/berserkarch.conf"
+
+  # Not in backup(): berserkarch.conf's Include needs at least one match, or
+  # pacman refuses to run.
+  install -Dm644 "$srcdir/00-readme.conf" "$pkgdir/etc/pacman.d/berserkarch.d/00-readme.conf"
+
+  # Linked into berserkarch.d by `berserk testing enable`. Don't move or remove
+  # it: a dangling link breaks pacman for everyone who opted in.
+  install -Dm644 "$srcdir/testing.conf" "$pkgdir/usr/share/$pkgname/testing.conf"
 }
