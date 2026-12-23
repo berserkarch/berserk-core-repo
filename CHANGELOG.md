@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-23 16:06:16
+**Generated:** 2026-12-23 17:21:20
 
 ## December 2026
 
@@ -35,12 +35,14 @@
 
 ### 🧪 Tests
 
+- **Falconia 0.3.1-1: BIOS installs use GPT (testing)** ([ffa244a](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ffa244a2cf5b75b1d11f33e2f6c6806444f8d122)) - *Gaurav Raj* `2026-12-23 16:58` *(1 files, +2/-2)*
 - **Berserk-mirrorlist 0.4.0-1: opt-in testing repo** ([dc819c8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/dc819c82d2b01cf43068de9e41687aa162cfb80e)) - *Gaurav Raj* `2026-12-23 15:42` *(4 files, +30/-3)*
 - **Berserk-config-dwm 0.2.0-3, berserk-user-config 0.2.2-2: dwm test fixes** ([c5aea2d](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c5aea2dc5c697728bfedf02bb014f0a68620d6cc)) - *Gaurav Raj* `2026-12-22 15:06` *(5 files, +22/-23)*
 - **Berserk-user-config 0.2.2-1, berserk-config-wm-common 0.1.2-1: i3 test fixes** ([98d8bf4](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/98d8bf4aa81f25f75607782f45152f871981a1fe)) - *Gaurav Raj* `2026-12-22 01:07` *(5 files, +14/-5)*
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([cf4d8fb](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/cf4d8fbe177704f8d9527cf4dcda34ec839fac6d)) - *Gaurav Raj* `2026-12-23 16:06` *(1 files, +4/-1)*
 - **Updated berserk to 0.5.0** ([4aa78f8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/4aa78f828adc094c45e0f86b9e1bfc1388469f11)) - *Gaurav Raj* `2026-12-23 16:06` *(1 files, +2/-2)*
 - **Updated changelog** ([f12b099](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f12b099f6445f2612bb88900e0b54319bca2031a)) - *Gaurav Raj* `2026-12-22 21:13` *(1 files, +5/-1)*
 - **Updated berserk to 0.4.1** ([2751711](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/27517116eb2297b724997cc9ad86a37c9f9383ae)) - *Gaurav Raj* `2026-12-22 21:13` *(1 files, +2/-2)*
