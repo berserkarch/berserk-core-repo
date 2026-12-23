@@ -2,12 +2,14 @@
 
 pkgname=berserk-mirrorlist
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Berserk Arch mirrorlist and pacman repositories"
 arch=('any')
 url=https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/tree/main/$pkgname
 
 license=('GPL3')
+# berserkarch.conf includes its mirrorlist: without it pacman refuses to run.
+depends=('chaotic-mirrorlist')
 options=(!strip !emptydirs)
 backup=("etc/pacman.d/$pkgname" # keeps the possibly ranked mirrorlist
   "etc/pacman.d/berserkarch.conf")
