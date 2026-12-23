@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-23 17:21:20
+**Generated:** 2026-12-23 18:09:22
 
 ## December 2026
 
@@ -42,6 +42,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([d6772e6](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/d6772e64337fa9f81638d244d1c3b943342dd349)) - *Gaurav Raj* `2026-12-23 17:21` *(1 files, +3/-1)*
 - **Updated changelog** ([cf4d8fb](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/cf4d8fbe177704f8d9527cf4dcda34ec839fac6d)) - *Gaurav Raj* `2026-12-23 16:06` *(1 files, +4/-1)*
 - **Updated berserk to 0.5.0** ([4aa78f8](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/4aa78f828adc094c45e0f86b9e1bfc1388469f11)) - *Gaurav Raj* `2026-12-23 16:06` *(1 files, +2/-2)*
 - **Updated changelog** ([f12b099](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/f12b099f6445f2612bb88900e0b54319bca2031a)) - *Gaurav Raj* `2026-12-22 21:13` *(1 files, +5/-1)*
@@ -90,6 +91,7 @@
 
 ### 🔧 Other Changes
 
+- **Berserk-keyring 0.1.1-2: install berserk-mirrorlist first** ([b653d44](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b653d44d6d71016acd70871e4d5459c5a3a948df)) - *Gaurav Raj* `2026-12-23 18:09` *(1 files, +4/-2)*
 - **Berserk: new package description** ([c6c1a5a](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c6c1a5a20a22e92fbc24132750fd7ed28697d703)) - *Gaurav Raj* `2026-12-22 21:11` *(1 files, +1/-1)*
 - **Hyprland 0.4.0, user-config 0.2.2-3: drop pre-baseline migrations** ([11f2550](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/11f25503ca73de67d1fc7af004696267da26e1a1)) - *Gaurav Raj* `2026-12-22 20:43` *(6 files, +20/-232)*
 - **Berserk: depend on paru, refresh qt5ct/qt6ct configs at login** ([97bfd98](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/97bfd9804cf17ae80122b2ebe4f76b5c12fb7ac4)) - *Gaurav Raj* `2026-12-22 20:27` *(2 files, +22/-1)*
