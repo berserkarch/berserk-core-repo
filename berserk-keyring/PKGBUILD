@@ -2,12 +2,14 @@
 
 pkgname=berserk-keyring
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="The GPG keyring for the berserkarch-core repository"
 arch=('any')
 url="https://github.com/berserkarch/berserk-core/tree/main/berserk-keyring"
 license=('GPL3')
-depends=('archlinux-keyring')
+# berserk-mirrorlist first: pacman.conf includes a file it owns, and without that
+# file pacman-key fails in post_install on a new install.
+depends=('archlinux-keyring' 'berserk-mirrorlist')
 makedepends=('gnupg')
 install=berserk-keyring.install
 
