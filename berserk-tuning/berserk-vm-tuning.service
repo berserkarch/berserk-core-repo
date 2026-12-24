@@ -1,0 +1,12 @@
+[Unit]
+Description=Berserk Arch settings for virtual machines
+Documentation=file:///usr/share/berserk-tuning/vm.conf
+DefaultDependencies=no
+Conflicts=shutdown.target
+Before=systemd-sysctl.service sysinit.target shutdown.target
+ConditionVirtualization=vm
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/install -Dm644 /usr/share/berserk-tuning/vm.conf /run/sysctl.d/15-berserk-vm.conf

@@ -1,14 +1,14 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <me@thehackersbrain.xyz>
 
 pkgname=berserk-hooks
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc='Berserk Arch pacman hooks'
 arch=('any')
 license=('GPL3')
 url=https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/tree/main/$pkgname
 
-depends=()
+depends=('berserk-tuning')
 
 source=(
   berserk-os-release.hook

@@ -1,0 +1,30 @@
+# Maintainer: Gaurav Raj (@thehackersbrain) <me@thehackersbrain.xyz>
+
+pkgname=berserk-tuning
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Berserk Arch performance settings for virtual machines'
+arch=('any')
+license=('GPL3')
+url=https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/tree/main/$pkgname
+
+depends=('coreutils' 'systemd')
+
+source=(
+  vm.conf
+  berserk-vm-tuning.service
+)
+
+sha256sums=('1cd68362143c48e2428ea66aa174651933f725dedcda4a59891b6e52734ab883'
+            '8e8f1e65307658f576ffc798898e195098677117838c2764c9ef6d01fbf433fb')
+
+package() {
+  local units=$pkgdir/usr/lib/systemd/system
+
+  install -Dm644 vm.conf $pkgdir/usr/share/$pkgname/vm.conf
+  install -Dm644 berserk-vm-tuning.service $units/berserk-vm-tuning.service
+
+  # Enabled by the package, not by a scriptlet
+  install -d $units/sysinit.target.wants
+  ln -s ../berserk-vm-tuning.service $units/sysinit.target.wants/berserk-vm-tuning.service
+}
