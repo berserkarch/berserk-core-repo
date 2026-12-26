@@ -1,8 +1,8 @@
 # Maintainer: Gaurav Raj (@thehackersbrain) <gaurav@thehackersbrain.dev>
 
 pkgname=berserk-user-config
-pkgver=0.2.2
-pkgrel=3
+pkgver=0.2.3
+pkgrel=1
 pkgdesc="Berserk Arch's per-user defaults for every edition: zsh, tmux, vim, LazyVim, kitty, Firefox, Qt, fonts"
 arch=('any')
 url="https://gitlab.com/berserkarch/berserk-packages/berserk-core-src"
