@@ -2,12 +2,13 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-24 16:33:03
+**Generated:** 2026-12-26 20:37:24
 
 ## December 2026
 
 ### 🚀 Major Changes
 
+- **Berserk-user-config 0.2.3-1: redesigned Firefox start page** ([ffea9e0](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ffea9e0caeb829212eca1d10eaa914f32eef36b3)) - *Gaurav Raj* `2026-12-26 20:26` *(2 files, +309/-412)*
 - **Berserk-user-config 0.2.0-1; sunity-cursor 0.1.3-6; hyprland 0.3.2-2** ([50604f3](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/50604f3274db3609f36e6237892eab745c98f5b4)) - *Gaurav Raj* `2026-12-21 19:05` *(30 files, +3018/-169)*
 - **Berserk-config-wm-common 0.1.0-1; dwm 0.2.0-2, i3wm 0.1.0-17, hyprland 0.3.1-5** ([a48887a](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/a48887aba2d774bf9c250d838ae17d21e09fe5d3)) - *Gaurav Raj* `2026-12-21 18:16` *(39 files, +158/-366)*
 - **Rofi is dwm-only; drop berserkarch-omz** ([51ff562](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/51ff56221e05cab866679f73eb9eef9c30e99930)) - *Gaurav Raj* `2026-12-21 14:59` *(11 files, +9/-514)*
@@ -43,6 +44,7 @@
 
 ### 📦 Dependencies
 
+- **Updated changelog** ([ae1cdde](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ae1cdde291a90e21785b645b20d7afedaf8772cc)) - *Gaurav Raj* `2026-12-24 16:33` *(1 files, +3/-1)*
 - **Updated changelog** ([ebd1b74](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ebd1b74fbe2f7cf6ca60e2f06e98e48febc0f105)) - *Gaurav Raj* `2026-12-23 19:23` *(1 files, +3/-1)*
 - **Updated falconia to 0.3.3** ([8a7fea7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8a7fea7b3899e77dab869a8098b32bb60b6191bc)) - *Gaurav Raj* `2026-12-23 19:23` *(1 files, +2/-2)*
 - **Updated changelog** ([4fab198](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/4fab19893e916d14adcd098b6649e67f73acfde9)) - *Gaurav Raj* `2026-12-23 18:39` *(1 files, +3/-1)*
@@ -98,6 +100,7 @@
 
 ### 🔧 Other Changes
 
+- **Berserk-user-config: Firefox start page in the shell's colours** ([6814138](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/6814138f0aaa70e677fe53bf001a7dc3cfd3b1e9)) - *Gaurav Raj* `2026-12-26 20:37` *(1 files, +25/-20)*
 - **Berserk-mirrorlist 0.4.0-2: depend on chaotic-mirrorlist** ([b5af83b](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b5af83bdfe305fe60e1a074cabc57280ce3476b6)) - *Gaurav Raj* `2026-12-23 18:26` *(1 files, +3/-1)*
 - **Berserk-keyring 0.1.1-2: install berserk-mirrorlist first** ([b653d44](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b653d44d6d71016acd70871e4d5459c5a3a948df)) - *Gaurav Raj* `2026-12-23 18:09` *(1 files, +4/-2)*
 - **Berserk: new package description** ([c6c1a5a](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c6c1a5a20a22e92fbc24132750fd7ed28697d703)) - *Gaurav Raj* `2026-12-22 21:11` *(1 files, +1/-1)*
