@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-26 20:37:24
+**Generated:** 2026-12-27 23:56:29
 
 ## December 2026
 
@@ -44,6 +44,9 @@
 
 ### 📦 Dependencies
 
+- **Updated berserk to 0.8.0** ([ea9e584](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ea9e584f9d9eb5c12875542814b967f19495eb8c)) - *Gaurav Raj* `2026-12-27 23:56` *(1 files, +2/-2)*
+- **Berserk: depend on cargo-update** ([9e5a86c](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/9e5a86ca90197c3e1d2f86cba0fc89ae852c1274)) - *Gaurav Raj* `2026-12-27 23:52` *(1 files, +2/-1)*
+- **Updated changelog** ([c8cc8d0](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c8cc8d0aad70463373e3b1fe41cf73262268ccac)) - *Gaurav Raj* `2026-12-26 20:37` *(1 files, +4/-1)*
 - **Updated changelog** ([ae1cdde](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ae1cdde291a90e21785b645b20d7afedaf8772cc)) - *Gaurav Raj* `2026-12-24 16:33` *(1 files, +3/-1)*
 - **Updated changelog** ([ebd1b74](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ebd1b74fbe2f7cf6ca60e2f06e98e48febc0f105)) - *Gaurav Raj* `2026-12-23 19:23` *(1 files, +3/-1)*
 - **Updated falconia to 0.3.3** ([8a7fea7](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/8a7fea7b3899e77dab869a8098b32bb60b6191bc)) - *Gaurav Raj* `2026-12-23 19:23` *(1 files, +2/-2)*
@@ -100,6 +103,7 @@
 
 ### 🔧 Other Changes
 
+- **Berserk-user-config 0.2.4-1: /opt/berserk/bin in PATH, for tools berserk clones from git** ([22f6123](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/22f612347d9989bb759ab61f36a8fae92b087ed6)) - *Gaurav Raj* `2026-12-27 23:52` *(2 files, +2/-2)*
 - **Berserk-user-config: Firefox start page in the shell's colours** ([6814138](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/6814138f0aaa70e677fe53bf001a7dc3cfd3b1e9)) - *Gaurav Raj* `2026-12-26 20:37` *(1 files, +25/-20)*
 - **Berserk-mirrorlist 0.4.0-2: depend on chaotic-mirrorlist** ([b5af83b](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b5af83bdfe305fe60e1a074cabc57280ce3476b6)) - *Gaurav Raj* `2026-12-23 18:26` *(1 files, +3/-1)*
 - **Berserk-keyring 0.1.1-2: install berserk-mirrorlist first** ([b653d44](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/b653d44d6d71016acd70871e4d5459c5a3a948df)) - *Gaurav Raj* `2026-12-23 18:09` *(1 files, +4/-2)*
