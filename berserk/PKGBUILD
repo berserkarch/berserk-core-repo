@@ -8,7 +8,8 @@ arch=('any')
 url='https://github.com/thehackersbrain/berserk'
 license=(GPLv3)
 depends=(rust cargo nodejs npm ruby git python-pipx go pkgconf openssl base-devel cmake make curl wget jq
-  paru) # builds the AUR packages berserk installs and updates
+  paru          # builds the AUR packages berserk installs and updates
+  cargo-update) # updates the tools cargo installed
 # btweak's last commands (`fix --gpg`, `fix --db-lck`) are `berserk fix`
 replaces=('berserk-btweak')
 conflicts=('berserk-btweak')
