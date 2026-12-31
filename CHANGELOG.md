@@ -2,7 +2,7 @@
 
 **Repository:** [berserk-core-src](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src)
 
-**Generated:** 2026-12-27 23:56:29
+**Generated:** 2026-12-31 17:33:34
 
 ## December 2026
 
@@ -44,6 +44,10 @@
 
 ### 📦 Dependencies
 
+- **Updated berserk to 0.9.0** ([2fa9278](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/2fa9278f6b768fd62d88188badbaaaf1637e0178)) - *Gaurav Raj* `2026-12-31 17:31` *(1 files, +2/-2)*
+- **Updated berserk to 0.9.0rc2** ([e32214f](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/e32214f0c63ea36e196af7f9599418e687f22228)) - *Gaurav Raj* `2026-12-31 17:12` *(1 files, +2/-2)*
+- **Updated berserk to 0.9.0rc1** ([2ace896](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/2ace896138bd9fe8f040c73374f6ed15fc080a5c)) - *Gaurav Raj* `2026-12-31 16:34` *(1 files, +3/-3)*
+- **Updated changelog** ([5717ff5](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/5717ff500aedac6630b7be31b174f2a79e3642f7)) - *Gaurav Raj* `2026-12-27 23:56` *(1 files, +5/-1)*
 - **Updated berserk to 0.8.0** ([ea9e584](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/ea9e584f9d9eb5c12875542814b967f19495eb8c)) - *Gaurav Raj* `2026-12-27 23:56` *(1 files, +2/-2)*
 - **Berserk: depend on cargo-update** ([9e5a86c](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/9e5a86ca90197c3e1d2f86cba0fc89ae852c1274)) - *Gaurav Raj* `2026-12-27 23:52` *(1 files, +2/-1)*
 - **Updated changelog** ([c8cc8d0](https://gitlab.com/berserkarch/berserk-packages/berserk-core-src/-/commit/c8cc8d0aad70463373e3b1fe41cf73262268ccac)) - *Gaurav Raj* `2026-12-26 20:37` *(1 files, +4/-1)*
